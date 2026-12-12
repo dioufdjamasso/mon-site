@@ -277,97 +277,181 @@ Doriți cu adevărat să efectuați retragerea prin transfer bancar?
 DA  
 </button>  <button id="nonBtn">  
 NU  
-</button>  </div>  <div id="plateforme">  <h1>  
-Bună ziua, <span id="nom"></span>  
-</h1>  <h2 class="card-title">Card accounts</h2>
+</button>  </div>  <div id="plateforme">
 
-<div class="bank-card">
-
-    <div class="card-number">
-        2259 **** **** 5621
+    <!-- EN-TÊTE -->
+    <div class="topbar">
+        <span>←</span>
+        <strong>Mes cartes</strong>
+        <span style="margin-left:auto;">⚙</span>
+        <span>♧</span>
     </div>
 
-    <div class="balance">
-        <span id="solde">1 587 030</span> MDL
+    <!-- ONGLETS -->
+    <div class="tabs">
+        <div class="tab active">Cartes</div>
+        <div class="tab">Comptes liés</div>
     </div>
 
-    <div class="line"></div>
+    <main>
 
-    <div class="card-bottom">
+        <!-- CARTE PRINCIPALE -->
+        <div class="panel">
 
-        <div>
-            <div class="blue-card">
-                5753 **** **** 8504
+            <div class="card-heading">
+                Carte Visa Premier Débit
+                <span> · Compte Courant •••• 4820</span>
             </div>
-            <div class="gray-card">
-                Debit Card
+
+            <div class="bank-card">
+
+                <div class="card-brand">VISA</div>
+
+                <div class="chip"></div>
+
+                <div class="card-number">
+                    •••• •••• •••• 5928
+                </div>
+
+                <div class="card-meta">
+                    EXP : 04/28<br>
+                    M. THOMAS DUVAL
+                </div>
+
+                <div class="card-active">
+                    🟢 Carte de démonstration
+                </div>
+
             </div>
+
+            <div class="balance-label">
+                Solde disponible sur la carte
+            </div>
+
+            <div class="balance">
+                2 418,50 €
+            </div>
+
         </div>
 
-        <div class="mastercard">
-            <svg viewBox="0 0 90 56" width="36" height="22">
-                <rect width="90" height="56" rx="8" fill="#C9962D"/>
-                <rect x="12" y="18" width="18" height="14" rx="2" fill="#F4D46B"/>
-                <circle cx="67" cy="42" r="8" fill="#EB001B"/>
-                <circle cx="75" cy="42" r="8" fill="#F79E1B"/>
-            </svg>
+        <!-- OPTIONS -->
+        <div class="actions">
+
+            <div class="action">
+                <span class="action-icon">🔒</span>
+                <div>
+                    <strong>Bloquer la carte</strong>
+                    <small>Carte de démonstration</small>
+                </div>
+            </div>
+
+            <div class="action">
+                <span class="action-icon">◎</span>
+                <div>
+                    <strong>Voir le code secret</strong>
+                    <small>Consulter le code PIN</small>
+                </div>
+            </div>
+
+            <div class="action">
+                <span class="action-icon">⚙</span>
+                <div>
+                    <strong>Plafonds de paiement</strong>
+                    <small>Paiement : 1 500 € / Retrait : 500 €</small>
+                </div>
+            </div>
+
+            <div class="action">
+                <span class="action-icon">🌐</span>
+                <div>
+                    <strong>Paiements à l'étranger</strong>
+                    <small>Activés à l'international</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- HISTORIQUE FICTIF -->
+        <div class="operations">
+
+            <h2>Dernières opérations de la carte</h2>
+
+            <div class="operation">
+                <div>
+                    <div class="op-date">Today, 14:32</div>
+                    <div class="op-name">CARREFOUR MARKET - Paris 11</div>
+                </div>
+                <div class="op-amount">-34,60 €</div>
+            </div>
+
+            <div class="operation">
+                <div>
+                    <div class="op-date">Yesterday, 17:15</div>
+                    <div class="op-name">TOTALENERGIES - Nanterre</div>
+                </div>
+                <div class="op-amount">-48,00 €</div>
+            </div>
+
+            <div class="operation">
+                <div>
+                    <div class="op-date">07 Déc., 11:10</div>
+                    <div class="op-name">RETRAIT DISTRIBUTEUR - SG Paris</div>
+                </div>
+                <div class="op-amount">-60,00 €</div>
+            </div>
+
+            <div class="operation">
+                <div>
+                    <div class="op-date">05 Déc., 09:45</div>
+                    <div class="op-name">SNCF CONNECT - Internet</div>
+                </div>
+                <div class="op-amount">-29,00 €</div>
+            </div>
+
+            <div class="operation">
+                <div>
+                    <div class="op-date">04 Déc., 16:22</div>
+                    <div class="op-name">PHARMACIE CENTRALE - Paris</div>
+                </div>
+                <div class="op-amount">-18,40 €</div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- NAVIGATION -->
+    <div class="bottom-nav">
+
+        <div class="nav-item">
+            <span>⌂</span>
+            Accueil
+        </div>
+
+        <div class="nav-item">
+            <span>▥</span>
+            Comptes
+        </div>
+
+        <div class="nav-item">
+            <span>⇄</span>
+            Virements
+        </div>
+
+        <div class="nav-item active">
+            <span>▣</span>
+            Cartes
+        </div>
+
+        <div class="nav-item">
+            <span>•••</span>
+            Plus
         </div>
 
     </div>
 
 </div>
-<div class="message" id="statusTransfer" style="  
-display:none;  
-background:#ffffff;  
-color:#222;  
-">  
-Transfer bancar în curs de procesare... ⏳  
-<span class="loader-mini"></span>  
-<span class="loader-mini"></span>  
-</div>  
-<div class="stats">  <div class="box" style="width:100%;">  
-<h3>Retragere</h3>  
-<p>Disponibilă</p>  
-</div>  </div>  <button class="btn" id="retrait">  
-💶 RETRAGERE BANCARĂ  
-</button>  <div class="numero-box" id="formulaire">  <div style="font-size:14px;font-weight:bold;margin-bottom:10px;">  
-Completați informațiile bancare  
-</div>  <input type="text" placeholder="Nume și prenume beneficiar">  <input type="text" placeholder="Număr card">  <input type="text" placeholder="Banca beneficiarului">  <input type="text" placeholder="Cod Swift">  <input  
-type="text"  
-id="leiInput"  
-placeholder="Sumă convertită în lei moldovenești"  
-readonly>
-
-<select>  
-<option>EUR (€)</option>  
-<option>USD ($)</option>  
-<option>GBP (£)</option>  
-</select>  <input type="text" placeholder="Motivul transferului">  <button class="btn" id="valider">  
-✅ VALIDARE  
-</button>  </div>  
-<div id="rezumat" style="  
-display:none;  
-background:#ffffff;  
-color:#222;  
-padding:16px;  
-border-radius:18px;  
-margin-bottom:18px;  
-line-height:28px;  
-box-shadow:0 5px 15px rgba(0,0,0,.08);  
-">  <h3 style="margin-bottom:10px;">  
-Detalii transfer  
-</h3>  <p id="rNume"></p>  
-<p id="rIban"></p>  
-<p id="rBanca"></p>  
-<p id="rSwift"></p>  
-<p id="rSuma"></p>  </div>  
-<div class="progress-zone" id="zoneProgress">  <div class="progress-text">  
-Transfer bancar în curs...  
-</div>  <div class="loader"></div>  <div class="progress">  <div class="bar" id="bar">  
-0%  
-</div>  </div>  <div id="temps">  
-99 secunde rămase  
-</div>  </div>  </div>  <script>  
+  <script>  
   
 function connexion(){  
   
