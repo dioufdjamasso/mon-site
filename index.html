@@ -83,6 +83,7 @@ body {
     font-weight: normal;
 }
 .bank-card {
+    position: relative;
     width: 100%;
     max-width: 575px;
     height: 250px;
@@ -107,7 +108,7 @@ body {
     border-radius: 10px;
 }
   .card-number {
-    margin-top: 20px;
+    margin-top: 88px;
     font-size: 19px;
     font-weight: bold;
 }
@@ -273,11 +274,11 @@ body {
 }
     .chip-contactless-image {
     position: absolute;
-    width: 160px;
-    height: 90px;
+    width: 112px;
+    height: auto;
+    top: 31%;
+    left: 8%;
     object-fit: contain;
-    top: 95px;
-    left: 20px;
     z-index: 5;
     }
 </style>
@@ -310,7 +311,7 @@ body {
 
         <div class="bank-card">
             <div class="card-brand">VISA</div>
-                <img src="puce-sans-contact.jpg"
+                <img src="puce-sans-contact.png"
      class="chip-contactless-image"
      alt="Puce et symbole sans contact">
 
