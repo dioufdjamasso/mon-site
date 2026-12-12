@@ -552,71 +552,283 @@ body {
         </section>
         </main>
 <section id="page-virements" class="hidden">
-    <h1 style="padding:20px 6%;">Virements</h1>
 
-    <main>
-        <section class="panel">
-            <h2>Nouveau virement</h2>
+<style>
+.virement-demo {
+    background: #f3f4f7;
+    padding: 18px 4%;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+.virement-demo .vd-header {
+    background: white;
+    padding: 16px;
+    font-size: 23px;
+    font-weight: bold;
+    margin: -18px -4% 18px;
+}
+.vd-tabs {
+    display: flex;
+    background: #e9eaf0;
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+.vd-tabs button {
+    width: 50%;
+    padding: 13px 5px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 14px;
+}
+.vd-tabs button.active {
+    background: #17294f;
+    color: white;
+}
+.vd-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 13px;
+    padding: 17px;
+    margin-bottom: 18px;
+}
+.vd-card h2 {
+    font-size: 19px;
+    margin: 3px 0 18px;
+}
+.vd-label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 8px;
+}
+.vd-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    background: white;
+}
+.vd-small {
+    color: #697386;
+    font-size: 13px;
+    margin-top: 7px;
+}
+.vd-amount {
+    font-size: 34px;
+    font-weight: bold;
+    color: #596477;
+    margin: 8px 0;
+}
+.vd-shortcuts {
+    display: flex;
+    gap: 7px;
+    margin-top: 15px;
+}
+.vd-shortcuts button {
+    flex: 1;
+    padding: 10px 2px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    background: white;
+}
+.vd-primary {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #17294f;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+.vd-demo {
+    color: #9b3d20;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+.vd-history {
+    border-bottom: 1px solid #eee;
+    padding: 13px 0;
+    font-size: 14px;
+}
+.vd-history small {
+    display: block;
+    color: #737b88;
+    margin-bottom: 5px;
+}
+</style>
 
-            <p class="demo-note">
-                DÉMONSTRATION — Utilisez uniquement des données fictives.
-            </p>
+<div class="virement-demo">
 
-            <form onsubmit="event.preventDefault(); alert('Simulation terminée. Aucun transfert réel effectué.');">
+    <div class="vd-header">← Virements</div>
 
-                <label>Compte à débiter</label>
-                <select class="input-demo">
-                    <option>Compte courant fictif</option>
-                </select>
+    <div class="vd-demo">
+        DÉMONSTRATION — AUCUN TRANSFERT RÉEL
+    </div>
 
-                <label>Nom du bénéficiaire</label>
-                <input class="input-demo" type="text"
-                    placeholder="Nom fictif du bénéficiaire">
+    <div class="vd-tabs">
+        <button type="button" class="active"
+            onclick="choisirTypeDemo(this)">
+            Virement ponctuel
+        </button>
 
-                <label>IBAN / Numéro de compte fictif</label>
-                <input class="input-demo" type="text"
-                    placeholder="Exemple fictif uniquement">
+        <button type="button"
+            onclick="choisirTypeDemo(this)">
+            Virement permanent
+        </button>
+    </div>
 
-                <label>BIC / SWIFT</label>
-                <input class="input-demo" type="text"
-                    placeholder="Code fictif">
+    <div class="vd-card">
 
-                <label>Montant</label>
-                <input class="input-demo" type="number"
-                    placeholder="100" min="0" step="0.01">
+        <h2>Nouveau virement</h2>
 
-                <label>Devise</label>
-                <select class="input-demo">
-                    <option>EUR</option>
-                    <option>XOF</option>
-                </select>
+        <div class="vd-card">
+            <span class="vd-label">Compte à débiter</span>
+            <strong>Compte courant fictif · •••• 4820</strong>
+            <div class="vd-small">
+                Solde fictif de démonstration
+            </div>
+        </div>
 
-                <label>Motif / Libellé</label>
-                <select class="input-demo">
-                    <option>Cadeau</option>
-                    <option>Loyer</option>
-                    <option>Remboursement</option>
-                    <option>Don</option>
-                    <option>Prêt</option>
-                    <option>Autre</option>
-                </select>
+        <span class="vd-label">Bénéficiaire</span>
 
-                <label>Type de virement</label>
-                <select class="input-demo">
-                    <option>Immédiat (Gratuit) — Démo</option>
-                    <option>Différé — Démo</option>
-                    <option>Récurrent — Démo</option>
-                </select>
+        <select class="vd-input" id="beneficiaire-demo">
+            <option value="">Choisir un bénéficiaire fictif</option>
+            <option>Moi (Livret)</option>
+            <option>Sophie Duval</option>
+            <option>EDF — Exemple</option>
+            <option>Carrefour — Exemple</option>
+            <option>Nouveau bénéficiaire fictif</option>
+        </select>
 
-                <button type="submit" class="action">
-                    Tester la simulation
-                </button>
-            </form>
-        </section>
-    </main>
-</section>
+        <span class="vd-label">Montant</span>
 
-    </main>
+        <div class="vd-amount">
+            <span id="montant-affiche">0,00</span> €
+        </div>
+
+        <input class="vd-input" id="montant-demo"
+            type="number" min="0" step="0.01"
+            placeholder="Entrer un montant fictif">
+
+        <div class="vd-small">Montant en euros — simulation</div>
+
+        <div class="vd-shortcuts">
+            <button type="button" onclick="mettreMontant(20)">20 €</button>
+            <button type="button" onclick="mettreMontant(50)">50 €</button>
+            <button type="button" onclick="mettreMontant(100)">100 €</button>
+            <button type="button" onclick="mettreMontant('')">Autre</button>
+        </div>
+
+        <span class="vd-label">Motif du virement (optionnel)</span>
+
+        <input class="vd-input" id="motif-demo"
+            type="text"
+            placeholder="Ex : Cadeau, loyer, remboursement...">
+
+        <span class="vd-label">Type de virement</span>
+
+        <label>
+            <input type="radio" name="type-demo" checked>
+            Immédiat — Démo
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="type-demo">
+            Différé / Récurrent — Démo
+        </label>
+
+        <button type="button" class="vd-primary"
+            onclick="confirmerVirementDemo()">
+            Continuer vers la confirmation
+        </button>
+
+    </div>
+
+    <div class="vd-card">
+
+        <h2>Derniers virements effectués</h2>
+
+        <div class="vd-demo">HISTORIQUE FICTIF</div>
+
+        <div class="vd-history">
+            <small>Exemple — Aujourd'hui, 10:15</small>
+            <strong>SOPHIE DUVAL</strong> — Virement ponctuel
+            <span style="float:right;">-150,00 €</span>
+        </div>
+
+        <div class="vd-history">
+            <small>Exemple — 05 Déc., 14:00</small>
+            <strong>LIVRET D'ÉPARGNE</strong> — Épargne
+            <span style="float:right;">-300,00 €</span>
+        </div>
+
+        <div class="vd-history">
+            <small>Exemple — 28 Nov., 11:30</small>
+            <strong>PIERRE MARTIN</strong> — Remboursement
+            <span style="float:right;">-45,00 €</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function choisirTypeDemo(bouton) {
+    document.querySelectorAll(
+        '#page-virements .vd-tabs button'
+    ).forEach(b => b.classList.remove('active'));
+
+    bouton.classList.add('active');
+}
+
+function mettreMontant(valeur) {
+    const champ = document.getElementById('montant-demo');
+    champ.value = valeur;
+    actualiserMontantDemo();
+}
+
+function actualiserMontantDemo() {
+    const valeur = Number(
+        document.getElementById('montant-demo').value
+    );
+
+    document.getElementById('montant-affiche').textContent =
+        (Number.isFinite(valeur) && valeur >= 0
+        ? valeur : 0).toFixed(2).replace('.', ',');
+}
+
+document.getElementById('montant-demo').addEventListener(
+    'input', actualiserMontantDemo
+);
+
+function confirmerVirementDemo() {
+    const montant = Number(
+        document.getElementById('montant-demo').value
+    );
+
+    const beneficiaire =
+        document.getElementById('beneficiaire-demo').value;
+
+    if (!beneficiaire || !Number.isFinite(montant) || montant <= 0) {
+        alert("Choisissez un bénéficiaire fictif et un montant valide.");
+        return;
+    }
+
+    alert(
+        "Démonstration terminée.\n" +
+        "Aucun transfert réel effectué."
+    );
+}
+</script>
+
 </section>
 <nav class="bottom-nav">
 
