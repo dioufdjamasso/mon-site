@@ -554,178 +554,313 @@ body {
 <section id="page-virements" class="hidden">
 
 <style>
-.virement-demo {
-    background: #f3f4f7;
-    padding: 18px 4%;
-    color: #172033;
-    font-family: Arial, sans-serif;
+#page-virements {
+    background:#f4f4f8;
+    padding-bottom:90px;
+    color:#171923;
+    min-height:calc(100vh - 65px);
 }
-.virement-demo .vd-header {
-    background: white;
-    padding: 16px;
-    font-size: 23px;
-    font-weight: bold;
-    margin: -18px -4% 18px;
+body.virement-open .demo-banner,
+body.virement-open > .topbar,
+body.virement-open > .tabs {
+    display:none !important;
 }
-.vd-tabs {
-    display: flex;
-    background: #e9eaf0;
-    border-radius: 12px;
-    padding: 4px;
-    margin-bottom: 20px;
+#page-virements .vd-header {
+    height:56px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:0 6%;
+    background:#fff;
+    border-bottom:1px solid #e7e7eb;
+    font-size:22px;
+    font-weight:700;
 }
-.vd-tabs button {
-    width: 50%;
-    padding: 13px 5px;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    font-size: 14px;
+#page-virements .vd-back {
+    border:0;
+    background:none;
+    font-size:29px;
+    color:#17264f;
 }
-.vd-tabs button.active {
-    background: #17294f;
-    color: white;
+#page-virements .vd-icons {
+    margin-left:auto;
+    font-size:23px;
+    letter-spacing:12px;
 }
-.vd-card {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 13px;
-    padding: 17px;
-    margin-bottom: 18px;
+#page-virements .vd-tabs {
+    display:flex;
+    gap:5px;
+    padding:18px 6%;
+    background:#fff;
+    margin-bottom:24px;
 }
-.vd-card h2 {
-    font-size: 19px;
-    margin: 3px 0 18px;
+#page-virements .vd-tabs button {
+    width:50%;
+    padding:11px 5px;
+    border:0;
+    border-radius:12px;
+    background:#f0f0f5;
+    color:#777;
+    font-size:15px;
 }
-.vd-label {
-    display: block;
-    font-weight: bold;
-    margin: 16px 0 8px;
+#page-virements .vd-tabs button.active {
+    background:#17264f;
+    color:#fff;
+    font-weight:700;
 }
-.vd-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    font-size: 16px;
-    background: white;
+#page-virements .vd-content {
+    padding:0 4% 20px;
 }
-.vd-small {
-    color: #697386;
-    font-size: 13px;
-    margin-top: 7px;
+#page-virements .vd-panel {
+    background:#fff;
+    border:1px solid #e0e0e5;
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 1px 3px #00000008;
 }
-.vd-amount {
-    font-size: 34px;
-    font-weight: bold;
-    color: #596477;
-    margin: 8px 0;
+#page-virements .vd-panel h2 {
+    font-size:19px;
+    margin:2px 0 20px;
 }
-.vd-shortcuts {
-    display: flex;
-    gap: 7px;
-    margin-top: 15px;
+#page-virements .vd-demo {
+    color:#8b1e1e;
+    font-size:12px;
+    font-weight:bold;
+    margin:0 0 12px;
 }
-.vd-shortcuts button {
-    flex: 1;
-    padding: 10px 2px;
-    border: 1px solid #ccc;
-    border-radius: 9px;
-    background: white;
+#page-virements .vd-account {
+    position:relative;
+    padding:17px;
+    padding-right:105px;
+    min-height:112px;
+    border:1px solid #d8d8dd;
+    border-radius:12px;
+    margin-bottom:18px;
 }
-.vd-primary {
-    width: 100%;
-    padding: 15px;
-    margin-top: 22px;
-    border: 0;
-    border-radius: 10px;
-    background: #17294f;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
+#page-virements .vd-mini-card {
+    position:absolute;
+    right:16px;
+    top:35px;
+    width:76px;
+    height:48px;
+    border-radius:7px;
+    background:linear-gradient(135deg,#f4e4a8,#c5a65b);
+    border:1px solid #b89a55;
 }
-.vd-demo {
-    color: #9b3d20;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 12px;
+#page-virements .vd-mini-card:after {
+    content:"DÉMO";
+    position:absolute;
+    right:7px;
+    bottom:6px;
+    color:#6b5524;
+    font-size:8px;
+    font-weight:bold;
 }
-.vd-history {
-    border-bottom: 1px solid #eee;
-    padding: 13px 0;
-    font-size: 14px;
+#page-virements .vd-label {
+    display:block;
+    font-weight:700;
+    margin:15px 0 8px;
 }
-.vd-history small {
-    display: block;
-    color: #737b88;
-    margin-bottom: 5px;
+#page-virements .vd-muted {
+    color:#747b86;
+    font-size:14px;
+    margin-top:7px;
+}
+#page-virements .vd-input {
+    width:100%;
+    box-sizing:border-box;
+    padding:13px;
+    border:1px solid #d1d1d7;
+    border-radius:10px;
+    font-size:16px;
+    background:#fff;
+    color:#20232b;
+}
+#page-virements .vd-beneficiary-row {
+    display:flex;
+    gap:10px;
+}
+#page-virements .vd-beneficiary-row select {
+    flex:1;
+    min-width:0;
+}
+#page-virements .vd-add {
+    border:1px solid #d1d1d7;
+    border-radius:10px;
+    background:#fff;
+    padding:10px;
+    font-size:14px;
+}
+#page-virements .vd-chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+}
+#page-virements .vd-chip {
+    border:1px solid #dedee3;
+    border-radius:22px;
+    padding:8px 11px;
+    background:#fff;
+    font-size:13px;
+}
+#page-virements .vd-amount-panel {
+    border:1px solid #d8d8dd;
+    border-radius:12px;
+    padding:17px;
+    margin-top:18px;
+}
+#page-virements .vd-amount {
+    font-size:35px;
+    font-weight:700;
+    color:#667080;
+    margin:8px 0;
+}
+#page-virements .vd-shortcuts {
+    display:flex;
+    gap:8px;
+    margin-top:16px;
+}
+#page-virements .vd-shortcuts button {
+    flex:1;
+    padding:10px 2px;
+    border:1px solid #d1d1d7;
+    border-radius:9px;
+    background:#fff;
+    font-size:14px;
+}
+#page-virements .vd-radio {
+    display:block;
+    margin:9px 0;
+    font-size:15px;
+}
+#page-virements .vd-primary {
+    width:100%;
+    padding:15px;
+    margin-top:22px;
+    border:0;
+    border-radius:10px;
+    background:#17264f;
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+}
+#page-virements .vd-history {
+    border-bottom:1px solid #e8e8ec;
+    padding:14px 0;
+    font-size:14px;
+}
+#page-virements .vd-history small {
+    display:block;
+    color:#747b86;
+    margin-bottom:5px;
+}
+#page-virements .vd-history .vd-amount-out {
+    float:right;
+    font-weight:700;
+}
+@media(max-width:380px) {
+    #page-virements .vd-panel {padding:15px}
+    #page-virements .vd-beneficiary-row {
+        flex-direction:column;
+    }
 }
 </style>
 
-<div class="virement-demo">
+<div class="vd-header">
+    <button type="button" class="vd-back"
+        onclick="showPage('accueil')">←</button>
+    <span>Virements</span>
+    <span class="vd-icons">⚙ ♧</span>
+</div>
 
-    <div class="vd-header">← Virements</div>
+<div class="vd-tabs">
+    <button type="button" class="active"
+        onclick="choisirTypeDemo(this)">
+        Virement ponctuel
+    </button>
+    <button type="button"
+        onclick="choisirTypeDemo(this)">
+        Virement permanent
+    </button>
+</div>
 
-    <div class="vd-demo">
-        DÉMONSTRATION — AUCUN TRANSFERT RÉEL
-    </div>
+<div class="vd-content">
 
-    <div class="vd-tabs">
-        <button type="button" class="active"
-            onclick="choisirTypeDemo(this)">
-            Virement ponctuel
-        </button>
-
-        <button type="button"
-            onclick="choisirTypeDemo(this)">
-            Virement permanent
-        </button>
-    </div>
-
-    <div class="vd-card">
+    <div class="vd-panel">
+        <div class="vd-demo">
+            DÉMONSTRATION — DONNÉES FICTIVES
+        </div>
 
         <h2>Nouveau virement</h2>
 
-        <div class="vd-card">
-            <span class="vd-label">Compte à débiter</span>
+        <div class="vd-account">
+            <span class="vd-label" style="margin-top:0">
+                Compte à débiter
+            </span>
             <strong>Compte courant fictif · •••• 4820</strong>
-            <div class="vd-small">
+            <div class="vd-muted">
                 Solde fictif de démonstration
             </div>
+            <span class="vd-mini-card"></span>
         </div>
 
         <span class="vd-label">Bénéficiaire</span>
 
-        <select class="vd-input" id="beneficiaire-demo">
-            <option value="">Choisir un bénéficiaire fictif</option>
-            <option>Moi (Livret)</option>
-            <option>Sophie Duval</option>
-            <option>EDF — Exemple</option>
-            <option>Carrefour — Exemple</option>
-            <option>Nouveau bénéficiaire fictif</option>
-        </select>
+        <div class="vd-beneficiary-row">
+            <select class="vd-input" id="beneficiaire-demo">
+                <option value="">Choisir un bénéficiaire</option>
+                <option>Moi (Livret) — Exemple</option>
+                <option>Sophie Duval — Exemple</option>
+                <option>EDF — Exemple</option>
+                <option>Carrefour — Exemple</option>
+            </select>
 
-        <span class="vd-label">Montant</span>
-
-        <div class="vd-amount">
-            <span id="montant-affiche">0,00</span> €
+            <button type="button" class="vd-add"
+                onclick="alert('Ajout fictif uniquement.')">
+                ＋ Ajouter un bénéficiaire
+            </button>
         </div>
 
-        <input class="vd-input" id="montant-demo"
-            type="number" min="0" step="0.01"
-            placeholder="Entrer un montant fictif">
-
-        <div class="vd-small">Montant en euros — simulation</div>
-
-        <div class="vd-shortcuts">
-            <button type="button" onclick="mettreMontant(20)">20 €</button>
-            <button type="button" onclick="mettreMontant(50)">50 €</button>
-            <button type="button" onclick="mettreMontant(100)">100 €</button>
-            <button type="button" onclick="mettreMontant('')">Autre</button>
+        <div class="vd-chips">
+            <span class="vd-chip">👤 Moi (Livret)</span>
+            <span class="vd-chip">👤 Sophie Duval</span>
+            <span class="vd-chip">✿ EDF</span>
+            <span class="vd-chip">✚ Carrefour</span>
+            <span class="vd-chip">＋ Nouveau</span>
         </div>
 
-        <span class="vd-label">Motif du virement (optionnel)</span>
+        <div class="vd-amount-panel">
+            <span class="vd-label" style="margin-top:0">
+                Montant
+            </span>
+
+            <div class="vd-amount">
+                <span id="montant-affiche">0,00</span> €
+            </div>
+
+            <div class="vd-muted">
+                Montant en € — simulation
+            </div>
+
+            <div class="vd-shortcuts">
+                <button type="button" onclick="mettreMontant(20)">20 €</button>
+                <button type="button" onclick="mettreMontant(50)">50 €</button>
+                <button type="button" onclick="mettreMontant(100)">100 €</button>
+                <button type="button" onclick="afficherMontantLibre()">Autre</button>
+            </div>
+
+            <div id="montant-libre" style="display:none;margin-top:10px">
+                <input class="vd-input" id="montant-demo"
+                    type="number" min="0" step="0.01"
+                    placeholder="Montant fictif">
+            </div>
+        </div>
+
+        <span class="vd-label">
+            Motif du virement (optionnel)
+        </span>
 
         <input class="vd-input" id="motif-demo"
             type="text"
@@ -733,49 +868,46 @@ body {
 
         <span class="vd-label">Type de virement</span>
 
-        <label>
+        <label class="vd-radio">
             <input type="radio" name="type-demo" checked>
-            Immédiat — Démo
+            Immédiat (Démo)
         </label>
 
-        <br><br>
-
-        <label>
+        <label class="vd-radio">
             <input type="radio" name="type-demo">
-            Différé / Récurrent — Démo
+            Différé / Récurrent (Démo)
         </label>
 
         <button type="button" class="vd-primary"
             onclick="confirmerVirementDemo()">
             Continuer vers la confirmation
         </button>
-
     </div>
 
-    <div class="vd-card">
-
+    <div class="vd-panel">
         <h2>Derniers virements effectués</h2>
 
-        <div class="vd-demo">HISTORIQUE FICTIF</div>
+        <div class="vd-demo">
+            HISTORIQUE FICTIF — EXEMPLES
+        </div>
 
         <div class="vd-history">
             <small>Exemple — Aujourd'hui, 10:15</small>
             <strong>SOPHIE DUVAL</strong> — Virement ponctuel
-            <span style="float:right;">-150,00 €</span>
+            <span class="vd-amount-out">-150,00 €</span>
         </div>
 
         <div class="vd-history">
             <small>Exemple — 05 Déc., 14:00</small>
             <strong>LIVRET D'ÉPARGNE</strong> — Épargne
-            <span style="float:right;">-300,00 €</span>
+            <span class="vd-amount-out">-300,00 €</span>
         </div>
 
         <div class="vd-history">
             <small>Exemple — 28 Nov., 11:30</small>
             <strong>PIERRE MARTIN</strong> — Remboursement
-            <span style="float:right;">-45,00 €</span>
+            <span class="vd-amount-out">-45,00 €</span>
         </div>
-
     </div>
 
 </div>
@@ -789,9 +921,14 @@ function choisirTypeDemo(bouton) {
     bouton.classList.add('active');
 }
 
+function afficherMontantLibre() {
+    document.getElementById('montant-libre').style.display = 'block';
+    document.getElementById('montant-demo').focus();
+}
+
 function mettreMontant(valeur) {
-    const champ = document.getElementById('montant-demo');
-    champ.value = valeur;
+    afficherMontantLibre();
+    document.getElementById('montant-demo').value = valeur;
     actualiserMontantDemo();
 }
 
@@ -818,14 +955,11 @@ function confirmerVirementDemo() {
         document.getElementById('beneficiaire-demo').value;
 
     if (!beneficiaire || !Number.isFinite(montant) || montant <= 0) {
-        alert("Choisissez un bénéficiaire fictif et un montant valide.");
+        alert('Choisissez un bénéficiaire fictif et un montant valide.');
         return;
     }
 
-    alert(
-        "Démonstration terminée.\n" +
-        "Aucun transfert réel effectué."
-    );
+    alert('Démonstration terminée. Aucun transfert réel effectué.');
 }
 </script>
 
