@@ -577,7 +577,86 @@ body {
 
         </section>
         </main>
+<section id="page-virements" class="hidden">
+    <h1 style="padding:20px 6%;">Virements</h1>
 
+    <main>
+        <section class="panel">
+            <h2>Nouveau virement</h2>
+
+            <p class="demo-note">
+                DÉMONSTRATION — Utilisez uniquement des données fictives.
+            </p>
+
+            <form onsubmit="event.preventDefault(); alert('Simulation terminée. Aucun transfert réel effectué.');">
+
+                <label>Compte à débiter</label>
+                <select class="input-demo">
+                    <option>Compte courant fictif</option>
+                </select>
+
+                <label>Nom du bénéficiaire</label>
+                <input class="input-demo" type="text"
+                    placeholder="Nom fictif du bénéficiaire">
+
+                <label>IBAN / Numéro de compte fictif</label>
+                <input class="input-demo" type="text"
+                    placeholder="Exemple fictif uniquement">
+
+                <label>BIC / SWIFT</label>
+                <input class="input-demo" type="text"
+                    placeholder="Code fictif">
+
+                <label>Montant</label>
+                <input class="input-demo" type="number"
+                    placeholder="100" min="0" step="0.01">
+
+                <label>Devise</label>
+                <select class="input-demo">
+                    <option>EUR</option>
+                    <option>XOF</option>
+                </select>
+
+                <label>Motif / Libellé</label>
+                <select class="input-demo">
+                    <option>Cadeau</option>
+                    <option>Loyer</option>
+                    <option>Remboursement</option>
+                    <option>Don</option>
+                    <option>Prêt</option>
+                    <option>Autre</option>
+                </select>
+
+                <label>Type de virement</label>
+                <select class="input-demo">
+                    <option>Immédiat (Gratuit) — Démo</option>
+                    <option>Différé — Démo</option>
+                    <option>Récurrent — Démo</option>
+                </select>
+
+                <button type="submit" class="action">
+                    Tester la simulation
+                </button>
+            </form>
+        </section>
+    </main>
+</section>
+    <h1 style="padding:20px 6%;">Virements</h1>
+
+    <main>
+        <section class="panel">
+            <h2>Virements — Démonstration</h2>
+
+            <p class="demo-note">
+                Simulation uniquement — aucun transfert réel.
+            </p>
+
+            <button class="action" onclick="alert('Formulaire de démonstration uniquement.')">
+                Ajouter un bénéficiaire
+            </button>
+        </section>
+    </main>
+</section>
 <nav class="bottom-nav">
 
     <div class="nav-item active" onclick="showPage('accueil')">
@@ -610,7 +689,7 @@ body {
 function showPage(nom) {
     document.getElementById('page-accueil').classList.add('hidden');
     document.getElementById('page-cartes').classList.add('hidden');
-
+document.getElementById('page-virements').classList.add('hidden');
     const page = document.getElementById('page-' + nom);
 
     if (page) {
