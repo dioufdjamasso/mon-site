@@ -1,24 +1,22 @@
-
-
-<!DOCTYPE html>  <html lang="ro">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Cont bancar DHL</title>  <style> 
-  
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes cartes — Démonstration</title>
+<style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
-
 body {
     background: #f4f4f8;
     color: #171923;
     max-width: 100%;
     margin: auto;
 }
-
 .demo-banner {
     background: #8b1e1e;
     color: white;
@@ -30,8 +28,7 @@ body {
     top: 0;
     z-index: 100;
 }
-
-.topbar {
+  .topbar {
     height: 55px;
     background: white;
     display: flex;
@@ -41,14 +38,18 @@ body {
     font-size: 21px;
     font-weight: bold;
 }
-
+.topbar .spacer {
+    margin-left: auto;
+}
+.topbar .icon {
+    font-size: 25px;
+}
 .tabs {
     display: flex;
     padding: 18px 6%;
     background: white;
     gap: 5px;
 }
-
 .tab {
     width: 50%;
     text-align: center;
@@ -57,17 +58,14 @@ body {
     background: #f0f0f5;
     color: #777;
 }
-
 .tab.active {
     background: #17264f;
     color: white;
     font-weight: bold;
 }
-
-main {
+  main {
     padding: 20px 14px 100px;
 }
-
 .panel {
     background: white;
     border: 1px solid #e4e4e8;
@@ -75,18 +73,15 @@ main {
     padding: 20px;
     margin-bottom: 20px;
 }
-
 .card-heading {
     font-size: 16px;
     font-weight: bold;
     margin-bottom: 20px;
 }
-
 .card-heading span {
     color: #777;
     font-weight: normal;
 }
-
 .bank-card {
     width: 100%;
     max-width: 575px;
@@ -98,14 +93,12 @@ main {
     color: #5b4318;
     box-shadow: 0 7px 18px #80652b40;
 }
-
 .card-brand {
     text-align: right;
     font-size: 35px;
     font-weight: bold;
     font-style: italic;
 }
-
 .chip {
     width: 55px;
     height: 40px;
@@ -113,53 +106,45 @@ main {
     border: 2px solid #92763d;
     border-radius: 10px;
 }
-
-.card-number {
+  .card-number {
     margin-top: 20px;
     font-size: 19px;
     font-weight: bold;
 }
-
 .card-meta {
     margin-top: 12px;
     font-size: 14px;
     line-height: 25px;
 }
-
 .card-active {
     text-align: right;
     font-size: 12px;
     margin-top: 5px;
 }
-
 .balance-label {
     text-align: center;
     color: #777;
     margin-top: 20px;
 }
-
 .balance {
     text-align: center;
     font-size: 30px;
     font-weight: bold;
     margin-top: 8px;
 }
-
 .demo-note {
     text-align: center;
     color: #9b3030;
     font-size: 11px;
     font-weight: bold;
     margin-top: 8px;
-}
-
-.actions {
+  }
+  .actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-bottom: 20px;
 }
-
 .action {
     background: white;
     border: 1px solid #e2e2e8;
@@ -170,36 +155,30 @@ main {
     gap: 8px;
     min-height: 80px;
 }
-
 .action-icon {
     font-size: 23px;
     background: #f3f4f8;
     padding: 9px;
     border-radius: 10px;
 }
-
 .action strong {
     display: block;
     font-size: 13px;
     margin-bottom: 5px;
 }
-
 .action small {
     color: #777;
     font-size: 11px;
 }
-
-.operations {
+  .operations {
     background: white;
     padding: 20px;
     border-radius: 17px;
 }
-
 .operations h2 {
     font-size: 19px;
     margin-bottom: 18px;
 }
-
 .operation {
     display: flex;
     justify-content: space-between;
@@ -207,24 +186,23 @@ main {
     padding: 15px 0;
     border-bottom: 1px solid #eee;
 }
-
 .op-date {
     color: #777;
     font-size: 12px;
     margin-bottom: 5px;
 }
-
 .op-name {
     font-size: 14px;
     font-weight: bold;
 }
-
 .op-amount {
     font-size: 15px;
     font-weight: bold;
     white-space: nowrap;
 }
-
+  .operation:last-child {
+    border-bottom: 0;
+}
 .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -235,245 +213,196 @@ main {
     display: flex;
     justify-content: space-around;
     padding: 10px 3px;
+    z-index: 50;
 }
-
 .nav-item {
     text-align: center;
     color: #777;
     font-size: 12px;
 }
-
 .nav-item span {
     display: block;
     font-size: 23px;
     margin-bottom: 4px;
 }
-
 .nav-item.active {
     color: #18305f;
     font-weight: bold;
-      }  
-</style>  </head>  <body>  <div id="loginPage">  <div class="pin-box">  <h2>Autentificare DHL</h2>  <input type="text"  
-id="loginUser"  
-placeholder="Adresă email">
-
-<input type="password"  
-id="loginPass"  
-placeholder="Parolă">
-
-<button type="button" onclick="connexion()">  
-Conectare  
-</button>  </div>  </div>  <div id="siteContent" style="display:none;">  <div id="pinOverlay">  <div class="pin-box">  <h2>Cod PIN de securitate</h2>  <input  
-type="password"  
-id="pinInput"  
-placeholder="Introduceți codul"  
-/>
-
-<button onclick="verifierPin()">  
-Validare  
-
-</button>
-</div>
-
-<div id="plateforme" style="display:none;">
-
-    <!-- EN-TÊTE -->
-    <div class="topbar">
-        <span>←</span>
-        <strong>Mes cartes</strong>
-        <span style="margin-left:auto;">⚙</span>
-        <span>♧</span>
-    </div>
-
-    <!-- ONGLETS -->
-    <div class="tabs">
-        <div class="tab active">Cartes</div>
-        <div class="tab">Comptes liés</div>
-    </div>
-
-    <main>
-
-        <!-- CARTE PRINCIPALE -->
-        <div class="panel">
-
-            <div class="card-heading">
-                Carte Visa Premier Débit
-                <span> · Compte Courant •••• 4820</span>
-            </div>
-
-            <div class="bank-card">
-
-                <div class="card-brand">VISA</div>
-
-                <div class="chip"></div>
-
-                <div class="card-number">
-                    •••• •••• •••• 5928
-                </div>
-
-                <div class="card-meta">
-                    EXP : 04/28<br>
-                    M. THOMAS DUVAL
-                </div>
-
-                <div class="card-active">
-                    🟢 Carte de démonstration
-                </div>
-
-            </div>
-
-            <div class="balance-label">
-                Solde disponible sur la carte
-            </div>
-
-            <div class="balance">
-                2 418,50 €
-            </div>
-
-        </div>
-
-        <!-- OPTIONS -->
-        <div class="actions">
-
-            <div class="action">
-                <span class="action-icon">🔒</span>
-                <div>
-                    <strong>Bloquer la carte</strong>
-                    <small>Carte de démonstration</small>
-                </div>
-            </div>
-
-            <div class="action">
-                <span class="action-icon">◎</span>
-                <div>
-                    <strong>Voir le code secret</strong>
-                    <small>Consulter le code PIN</small>
-                </div>
-            </div>
-
-            <div class="action">
-                <span class="action-icon">⚙</span>
-                <div>
-                    <strong>Plafonds de paiement</strong>
-                    <small>Paiement : 1 500 € / Retrait : 500 €</small>
-                </div>
-            </div>
-
-            <div class="action">
-                <span class="action-icon">🌐</span>
-                <div>
-                    <strong>Paiements à l'étranger</strong>
-                    <small>Activés à l'international</small>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- HISTORIQUE FICTIF -->
-        <div class="operations">
-
-            <h2>Dernières opérations de la carte</h2>
-
-            <div class="operation">
-                <div>
-                    <div class="op-date">Today, 14:32</div>
-                    <div class="op-name">CARREFOUR MARKET - Paris 11</div>
-                </div>
-                <div class="op-amount">-34,60 €</div>
-            </div>
-
-            <div class="operation">
-                <div>
-                    <div class="op-date">Yesterday, 17:15</div>
-                    <div class="op-name">TOTALENERGIES - Nanterre</div>
-                </div>
-                <div class="op-amount">-48,00 €</div>
-            </div>
-
-            <div class="operation">
-                <div>
-                    <div class="op-date">07 Déc., 11:10</div>
-                    <div class="op-name">RETRAIT DISTRIBUTEUR - SG Paris</div>
-                </div>
-                <div class="op-amount">-60,00 €</div>
-            </div>
-
-            <div class="operation">
-                <div>
-                    <div class="op-date">05 Déc., 09:45</div>
-                    <div class="op-name">SNCF CONNECT - Internet</div>
-                </div>
-                <div class="op-amount">-29,00 €</div>
-            </div>
-
-            <div class="operation">
-                <div>
-                    <div class="op-date">04 Déc., 16:22</div>
-                    <div class="op-name">PHARMACIE CENTRALE - Paris</div>
-                </div>
-                <div class="op-amount">-18,40 €</div>
-            </div>
-
-        </div>
-
-    </main>
-
-    <!-- NAVIGATION -->
-    <div class="bottom-nav">
-
-        <div class="nav-item">
-            <span>⌂</span>
-            Accueil
-        </div>
-
-        <div class="nav-item">
-            <span>▥</span>
-            Comptes
-        </div>
-
-        <div class="nav-item">
-            <span>⇄</span>
-            Virements
-        </div>
-
-        <div class="nav-item active">
-            <span>▣</span>
-            Cartes
-        </div>
-
-        <div class="nav-item">
-            <span>•••</span>
-            Plus
-        </div>
-
-    </div>
-
-</div>
-  <script>  
-  
-// Affichage direct de l'interface de démonstration
-
-const loginPage = document.getElementById("loginPage");
-const siteContent = document.getElementById("siteContent");
-const pinOverlay = document.getElementById("pinOverlay");
-const plateforme = document.getElementById("plateforme");
-
-if (loginPage) {
-    loginPage.style.display = "none";
 }
-
-if (siteContent) {
-    siteContent.style.display = "block";
-}
-
-if (pinOverlay) {
-    pinOverlay.style.display = "none";
-}
-
-if (plateforme) {
-    plateforme.style.display = "block";
+@media(max-width:380px) {
+    .bank-card {
+        height: 235px;
+        padding: 16px;
     }
-  
-</script>  </div>  
-</body>  
+    .card-number {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+  <div class="demo-banner">
+    DÉMONSTRATION — DONNÉES FICTIVES
+</div>
+
+<div class="topbar">
+    <span>←</span>
+    <strong>Mes cartes</strong>
+    <span class="spacer"></span>
+    <span class="icon">⚙</span>
+    <span class="icon">♧</span>
+</div>
+
+<div class="tabs">
+    <div class="tab active">Cartes</div>
+    <div class="tab">Comptes liés</div>
+</div>
+
+<main>
+    <section class="panel">
+
+        <div class="card-heading">
+            Carte Visa de démonstration
+            <span>· Compte fictif •••• 4820</span>
+        </div>
+
+        <div class="bank-card">
+            <div class="card-brand">VISA</div>
+            <div class="chip"></div>
+
+            <div class="card-number">
+                •••• •••• •••• 5928
+            </div>
+
+            <div class="card-meta">
+                EXP : 04/28<br>
+                TITULAIRE FICTIF
+            </div>
+
+            <div class="card-active">
+                Carte de démonstration
+            </div>
+        </div>
+                <div class="balance-label">
+            Solde fictif de démonstration
+        </div>
+
+        <div class="balance">
+            2 418,50 €
+        </div>
+
+        <div class="demo-note">
+            MONTANT FICTIF — AUCUN COMPTE RÉEL
+        </div>
+
+    </section>
+
+    <section class="actions">
+
+        <div class="action">
+            <span class="action-icon">🔒</span>
+            <div>
+                <strong>Bloquer la carte</strong>
+                <small>Option inactive en démo</small>
+            </div>
+        </div>
+
+        <div class="action">
+            <span class="action-icon">◎</span>
+            <div>
+                <strong>Voir le code secret</strong>
+                <small>Indisponible en démonstration</small>
+            </div>
+        </div>
+
+        <div class="action">
+            <span class="action-icon">⚙</span>
+            <div>
+                <strong>Plafonds de paiement</strong>
+                <small>Exemple : 1 500 € / 500 €</small>
+            </div>
+        </div>
+
+        <div class="action">
+            <span class="action-icon">🌐</span>
+            <div>
+                <strong>Paiements à l'étranger</strong>
+                <small>Exemple d'affichage uniquement</small>
+            </div>
+        </div>
+
+    </section>
+        <section class="operations">
+
+        <h2>Dernières opérations de la carte</h2>
+
+        <div class="operation">
+            <div>
+                <div class="op-date">Aujourd'hui, 14:32</div>
+                <div class="op-name">EXEMPLE — Commerce Paris</div>
+            </div>
+            <div class="op-amount">-34,60 €</div>
+        </div>
+
+        <div class="operation">
+            <div>
+                <div class="op-date">Hier, 17:15</div>
+                <div class="op-name">EXEMPLE — Station-service</div>
+            </div>
+            <div class="op-amount">-48,00 €</div>
+        </div>
+
+        <div class="operation">
+            <div>
+                <div class="op-date">07 Déc., 11:10</div>
+                <div class="op-name">EXEMPLE — Retrait fictif</div>
+            </div>
+            <div class="op-amount">-60,00 €</div>
+        </div>
+
+        <div class="operation">
+            <div>
+                <div class="op-date">05 Déc., 09:45</div>
+                <div class="op-name">EXEMPLE — Achat en ligne</div>
+            </div>
+            <div class="op-amount">-29,00 €</div>
+        </div>
+
+        <div class="demo-note">
+            Historique fictif de démonstration.
+        </div>
+
+        </section>
+        </main>
+
+<nav class="bottom-nav">
+
+    <div class="nav-item">
+        <span>⌂</span>
+        Accueil
+    </div>
+
+    <div class="nav-item">
+        <span>▥</span>
+        Comptes
+    </div>
+
+    <div class="nav-item">
+        <span>⇄</span>
+        Virements
+    </div>
+
+    <div class="nav-item active">
+        <span>▣</span>
+        Cartes
+    </div>
+
+    <div class="nav-item">
+        <span>•••</span>
+        Plus
+    </div>
+
+</nav>
+
+</body>
 </html>
