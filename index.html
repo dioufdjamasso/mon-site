@@ -451,127 +451,28 @@ Validare
 </div>
   <script>  
   
-function connexion(){  
-  
-let user =  
-document.getElementById("loginUser").value.trim();  
-  
-let pass =  
-document.getElementById("loginPass").value.trim();  
-  
-if(  
-user === "dhlcommd@gmail.com" &&  
-pass === "911496"  
-){  
-  
-document.getElementById("loginPage").style.display = "none";  
-  
-document.getElementById("siteContent").style.display = "block";  
-  
-}else{  
-  
-alert("Email sau parolă incorectă");  
-  
-}  
-  
-}  
-  
-window.onload = function () {  
-    document.getElementById("solde").innerText = "1 587 030";  
-    document.getElementById("leiInput").value = "1 587 030 MDL";  
-};  
-  
-function verifierPin(){  
-  
-const pin =  
-document.getElementById("pinInput").value;  
-  
-if(pin === "911496"){  
-  
-document.getElementById("pinOverlay").style.display = "none";  
-  
-document.getElementById("confirmationBox").style.display = "block";  
-  
-}else{  
-  
-alert("Cod incorect");  
-  
-}  
-  
-}  
-  
-/* DA */  
-  
-document.getElementById("ouiBtn")  
-.addEventListener("click", function(){  
-  
-document.getElementById("confirmationBox").innerHTML = `  
-  
-<div style="  
-color:white;  
-font-size:20px;  
-font-weight:bold;  
-padding:30px;  
-text-align:center;  
-">  
-  
-Vă rugăm să așteptați...  
-  
-<div class="loader"></div>  
-  
-</div>  
-  
-`;  
-  
-setTimeout(function(){  
-  
-document.getElementById("confirmationBox").style.display = "none";  
-  
-document.getElementById("plateforme").style.display = "block";  
-  
-},3000);  
-  
-});  
-  
-/* NU */  
-  
-document.getElementById("nonBtn")  
-.addEventListener("click", function(){  
-  
-location.reload();  
-  
-});  
-/* RETRAGERE */  
-  
-document.getElementById("retrait")  
-.addEventListener("click", function(){  
-  
-document.getElementById("formulaire")  
-.style.display = "block";  
-  
-document.getElementById("formulaire")  
-.scrollIntoView({  
-behavior:"smooth"  
-});  
-  
-});  
-  
-/* VALIDARE */  
-  
-document.getElementById("valider")  
-.addEventListener("click", function(){  
-  
-const inputs =  
-document.querySelectorAll("#formulaire input");  
-for(let i = 0; i < inputs.length; i++){  
-  
-if(inputs[i].value.trim() === ""){  
-  
-alert("Vă rugăm să introduceți informațiile destinatarului.");  
-  
-return;  
-  
-}  
+// Affichage direct de l'interface de démonstration
+
+const loginPage = document.getElementById("loginPage");
+const siteContent = document.getElementById("siteContent");
+const pinOverlay = document.getElementById("pinOverlay");
+const plateforme = document.getElementById("plateforme");
+
+if (loginPage) {
+    loginPage.style.display = "none";
+}
+
+if (siteContent) {
+    siteContent.style.display = "block";
+}
+
+if (pinOverlay) {
+    pinOverlay.style.display = "none";
+}
+
+if (plateforme) {
+    plateforme.style.display = "block";
+    }
   
   }  
 document.getElementById("rNume").innerHTML =  
