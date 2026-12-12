@@ -429,34 +429,8 @@ body {
     <div class="tab active">Cartes</div>
     <div class="tab">Comptes liés</div>
 </div>
-<section id="page-accueil">
-    <h1 style="padding:20px 6%;">Accueil</h1>
 
-    <main>
-        <h2 style="margin-bottom:20px;">Bonjour, Thomas</h2>
-
-        <section class="panel">
-            <strong>Solde total estimé — fictif</strong>
-            <div class="balance">4 837,00 €</div>
-            <p class="subtle">Comptes &amp; Cartes — Démonstration</p>
-        </section>
-
-        <section class="panel">
-            <strong>Compte courant fictif</strong>
-            <div class="balance">2 418,50 €</div>
-            <p class="subtle">Compte de démonstration</p>
-        </section>
-
-        <section class="actions">
-            <button class="action" onclick="showPage('virements')">Virements</button>
-            <button class="action" onclick="indisponible()">Payer</button>
-            <button class="action" onclick="indisponible()">RIB</button>
-            <button class="action" onclick="indisponible()">Scanner QR</button>
-            <button class="action" onclick="indisponible()">Épargne</button>
-        </section>
-    </main>
-    </section>
-<main id="page-cartes" class="hidden">
+<main id="page-accueil">
     <section class="panel">
 
         <div class="card-heading">
@@ -675,14 +649,12 @@ body {
 <script>
 function showPage(nom) {
     document.getElementById('page-accueil').classList.add('hidden');
-    document.getElementById('page-cartes').classList.add('hidden');
-document.getElementById('page-virements').classList.add('hidden');
+    document.getElementById('page-virements').classList.add('hidden');
+
     const page = document.getElementById('page-' + nom);
 
     if (page) {
         page.classList.remove('hidden');
-    } else {
-        alert("Cette page sera ajoutée dans la prochaine étape.");
     }
 
     document.querySelectorAll('.nav-item').forEach(b => {
@@ -690,10 +662,6 @@ document.getElementById('page-virements').classList.add('hidden');
     });
 
     event.currentTarget.classList.add('active');
-}
-
-function indisponible() {
-    alert("Vous n'avez pas accès à ces fonctionnalités.");
 }
 </script>
 </body>
