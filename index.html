@@ -407,6 +407,9 @@ body {
         font-size: clamp(10px, 3vw, 12px);
     }
 }
+    .hidden {
+    display: none !important;
+        }
 </style>
 </head>
 <body>
@@ -426,8 +429,34 @@ body {
     <div class="tab active">Cartes</div>
     <div class="tab">Comptes liés</div>
 </div>
+<section id="page-accueil">
+    <h1 style="padding:20px 6%;">Accueil</h1>
 
-<main id="page-cartes">
+    <main>
+        <h2 style="margin-bottom:20px;">Bonjour, Thomas</h2>
+
+        <section class="panel">
+            <strong>Solde total estimé — fictif</strong>
+            <div class="balance">4 837,00 €</div>
+            <p class="subtle">Comptes &amp; Cartes — Démonstration</p>
+        </section>
+
+        <section class="panel">
+            <strong>Compte courant fictif</strong>
+            <div class="balance">2 418,50 €</div>
+            <p class="subtle">Compte de démonstration</p>
+        </section>
+
+        <section class="actions">
+            <button class="action" onclick="showPage('virements')">Virements</button>
+            <button class="action" onclick="indisponible()">Payer</button>
+            <button class="action" onclick="indisponible()">RIB</button>
+            <button class="action" onclick="indisponible()">Scanner QR</button>
+            <button class="action" onclick="indisponible()">Épargne</button>
+        </section>
+    </main>
+    </section>
+<main id="page-cartes" class="hidden">
     <section class="panel">
 
         <div class="card-heading">
@@ -551,9 +580,9 @@ body {
 
 <nav class="bottom-nav">
 
-    <div class="nav-item">
-        <span>⌂</span>
-        Accueil
+    <div class="nav-item active" onclick="showPage('accueil')">
+    <span>⌂</span>
+    Accueil
     </div>
 
     <div class="nav-item">
@@ -561,14 +590,14 @@ body {
         Comptes
     </div>
 
-    <div class="nav-item">
-        <span>⇄</span>
-        Virements
+    <div class="nav-item" onclick="showPage('virements')">
+    <span>⇄</span>
+    Virements
     </div>
 
-    <div class="nav-item active">
-        <span>▣</span>
-        Cartes
+    <div class="nav-item">
+    <span>▣</span>
+    Cartes
     </div>
 
     <div class="nav-item">
@@ -577,6 +606,29 @@ body {
     </div>
 
 </nav>
+<script>
+function showPage(nom) {
+    document.getElementById('page-accueil').classList.add('hidden');
+    document.getElementById('page-cartes').classList.add('hidden');
 
+    const page = document.getElementById('page-' + nom);
+
+    if (page) {
+        page.classList.remove('hidden');
+    } else {
+        alert("Cette page sera ajoutée dans la prochaine étape.");
+    }
+
+    document.querySelectorAll('.nav-item').forEach(b => {
+        b.classList.remove('active');
+    });
+
+    event.currentTarget.classList.add('active');
+}
+
+function indisponible() {
+    alert("Vous n'avez pas accès à ces fonctionnalités.");
+}
+</script>
 </body>
 </html>
