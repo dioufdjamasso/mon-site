@@ -833,10 +833,19 @@ body {
         </div>
 
         <div class="vd-account">
-            <span class="vd-account-icon">▣</span>
+            <span class="vd-account-icon">
+    <svg width="32" height="32" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M3 9h18L12 3 3 9z"/>
+        <path d="M5 9v10M9 9v10M15 9v10M19 9v10"/>
+        <path d="M3 19h18M2 22h20"/>
+    </svg>
+            </span>
             <div class="vd-account-text">
-                <strong>Compte Vert Principal — EXEMPLE</strong>
-                <small>N° fictif 0123456789</small>
+                <strong>Compte Vert Principal</strong>
+                <small>N° 0123456789</small>
             </div>
             <span class="vd-account-balance">1 250,00 €</span>
             <span>⌄</span>
@@ -863,6 +872,28 @@ body {
             id="beneficiaire-demo"
             type="text"
             placeholder="Nom et prénom du bénéficiaire">
+    </div>
+    <div class="vd-field">
+    <div class="vd-field-title">
+        <span class="vd-icon">🌍</span>
+        <div>
+            <strong>Pays du bénéficiaire</strong>
+        </div>
+    </div>
+
+    <select class="vd-input" id="pays-demo">
+        <option value="">Sélectionnez un pays</option>
+        <option>France</option>
+        <option>Belgique</option>
+        <option>Allemagne</option>
+        <option>Espagne</option>
+        <option>Italie</option>
+        <option>Portugal</option>
+        <option>Moldavie</option>
+        <option>Suisse</option>
+        <option>Luxembourg</option>
+        <option>Pays-Bas</option>
+    </select>
     </div>
 
     <div class="vd-field">
