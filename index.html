@@ -1093,6 +1093,56 @@ function verifierVirementDemo() {
     border-radius: 8px;
     font-weight: bold;
 }
+    .demo-result {
+    background: #007b63;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.demo-circle {
+    width: 150px;
+    height: 150px;
+    border: 7px solid white;
+    border-radius: 50%;
+    margin: 100px auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.demo-result h3 {
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+.demo-card {
+    background: #328d80;
+    border-radius: 28px;
+    padding: 30px 15px;
+    margin: 25px 0 45px;
+}
+
+.demo-card .amount {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0 30px;
+}
+
+.demo-card p {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.demo-message {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 35px;
+    }
 </style>
 
 <div class="demo-loading" id="demo-loading">
@@ -1103,28 +1153,32 @@ function verifierVirementDemo() {
 </div>
 
 <div class="demo-result" id="demo-result">
-    <h1 style="font-size:100px;">✓</h1>
 
-    <h3>Simulation terminée</h3>
+    <div class="demo-circle">
+        DÉMO
+    </div>
 
-    <div class="amount" id="demo-amount"></div>
+    <h3>Démo — aucun virement effectué.</h3>
 
-    <p>Vers :</p>
-    <h3 id="demo-beneficiary"></h3>
+    <div class="demo-card">
 
-    <p>Identifiant fictif :</p>
-    <p id="demo-iban"></p>
+        <div class="amount" id="demo-amount"></div>
 
-    <p id="demo-time"></p>
+        <p>Vers <strong id="demo-iban"></strong></p>
 
-    <p class="warning">
-        SIMULATION — AUCUN VIREMENT EFFECTUÉ
+        <p id="demo-time"></p>
+
+    </div>
+
+    <p class="demo-message">
+        Aucun message ne sera envoyé.<br>
+        Ce virement est uniquement une démonstration.
     </p>
 
     <button onclick="location.reload()">
         Retour
     </button>
-</div>
+
 </div>
 </section>
 <nav class="bottom-nav">
