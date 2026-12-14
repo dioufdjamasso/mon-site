@@ -1106,19 +1106,12 @@ function verifierVirementDemo() {
     overflow-y: auto;
 }
 
-.demo-circle {
-    width: 150px;
-    height: 150px;
-    border: 7px solid white;
-    border-radius: 50%;
-    margin: 100px auto 35px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    font-weight: bold;
+.demo-check {
+    font-size: 105px;
+    font-weight: normal;
+    line-height: 1;
+    color: white;
 }
-
 .demo-result h3 {
     font-size: 19px;
     font-weight: normal;
@@ -1188,14 +1181,14 @@ function verifierVirementDemo() {
     <div class="demo-spinner"></div>
     <h3>Simulation en cours...</h3>
     <p>Veuillez patienter.</p>
-    <small>Aucun virement réel effectué.</small>
+    <small>Aucun virement réel effectué.</small></div>
 <div class="demo-result" id="demo-result">
 
     <button class="demo-close"
         onclick="location.reload()">×</button>
 
     <div class="demo-circle">
-        DÉMO
+    <span class="demo-check">✓</span>
     </div>
 
     <h3>Simulation terminée — aucun virement effectué.</h3>
