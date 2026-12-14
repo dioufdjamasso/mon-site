@@ -983,21 +983,32 @@ body {
 </div>
 <script>
 function verifierVirementDemo() {
+
     const champs = [
-        ['beneficiaire-demo', 'Nom du bénéficiaire'],
-        ['pays-demo', 'Pays du bénéficiaire'],
-        ['banque-demo', 'Banque du bénéficiaire'],
-        ['iban-demo', 'Identifiant fictif'],
-        ['montant-demo', 'Montant fictif']
+        'beneficiaire-demo',
+        'pays-demo',
+        'banque-demo',
+        'iban-demo',
+        'montant-demo'
     ];
 
-    for (const [id, nom] of champs) {
+    for (const id of champs) {
         const champ = document.getElementById(id);
 
-        if (!champ || !champ.value.trim()) {
-            alert('Démo : veuillez remplir « ' + nom + ' ».');
-            if (champ) champ.focus();
+        if (champ && !champ.value.trim()) {
+            champ.style.border = '2px solid red';
+
+            champ.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            champ.focus();
             return;
+        }
+
+        if (champ) {
+            champ.style.border = '';
         }
     }
 
@@ -1006,7 +1017,9 @@ function verifierVirementDemo() {
     );
 
     if (!Number.isFinite(montant) || montant <= 0) {
-        alert('Entrez un montant fictif valide.');
+        const champ = document.getElementById('montant-demo');
+        champ.scrollIntoView({behavior: 'smooth', block: 'center'});
+        champ.focus();
         return;
     }
 
@@ -1018,14 +1031,11 @@ function verifierVirementDemo() {
         document.getElementById('demo-amount').textContent =
             montant.toLocaleString('fr-FR') + ' €';
 
-        document.getElementById('demo-beneficiary').textContent =
-            document.getElementById('beneficiaire-demo').value;
-
         document.getElementById('demo-iban').textContent =
             document.getElementById('iban-demo').value;
 
         document.getElementById('demo-time').textContent =
-            'Simulation effectuée le ' + new Date().toLocaleString('fr-FR');
+            'Simulation : ' + new Date().toLocaleString('fr-FR');
 
         document.getElementById('demo-result').style.display = 'block';
     }, 1800);
