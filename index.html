@@ -552,6 +552,7 @@ body {
         </section>
         </main>
 <section id="page-virements" class="hidden">
+
 <style>
 #page-virements {
     background:#f7f8fa;
@@ -560,6 +561,7 @@ body {
     padding:0 0 100px;
     font-family:Arial,sans-serif;
 }
+
 #page-virements .vd-header {
     min-height:76px;
     display:flex;
@@ -571,40 +573,45 @@ body {
     font-size:21px;
     font-weight:700;
 }
+
 #page-virements .vd-header button {
     border:0;
     background:transparent;
     color:#fff;
     font-size:32px;
-    cursor:pointer;
 }
+
 #page-virements .vd-header .vd-home {
     margin-left:auto;
-    font-size:27px;
 }
+
 #page-virements .vd-content {
     padding:22px 4% 25px;
 }
+
 #page-virements .vd-demo {
     background:#fff1f1;
     color:#8b1e1e;
     border:1px solid #e7bcbc;
     border-radius:8px;
-    padding:9px 12px;
-    margin:0 0 18px;
+    padding:8px 10px;
+    margin-bottom:16px;
     text-align:center;
     font-size:12px;
     font-weight:700;
 }
+
 #page-virements .vd-field {
-    margin:0 0 22px;
+    margin-bottom:22px;
 }
+
 #page-virements .vd-field-title {
     display:flex;
     align-items:center;
     gap:14px;
     margin-bottom:10px;
 }
+
 #page-virements .vd-icon {
     width:48px;
     min-width:48px;
@@ -612,27 +619,27 @@ body {
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:50%;
-    background:#078b50;
-    color:#fff;
-    font-size:25px;
-    font-weight:700;
+    color:#078b50;
+    font-size:30px;
+    font-weight:bold;
 }
+
 #page-virements .vd-field-title strong {
     display:block;
     font-size:18px;
-    line-height:1.25;
 }
+
 #page-virements .vd-field-title small {
     display:block;
     color:#68717d;
     font-size:14px;
     margin-top:3px;
 }
+
 #page-virements .vd-input {
     display:block;
     width:100%;
-    min-height:62px;
+    min-height:64px;
     box-sizing:border-box;
     padding:14px 16px;
     border:1.5px solid #c9cdd3;
@@ -641,52 +648,60 @@ body {
     color:#20232b;
     font-size:17px;
 }
+
 #page-virements .vd-account {
     display:flex;
     align-items:center;
     gap:13px;
-    min-height:84px;
+    min-height:88px;
     padding:12px 16px;
     border:1.5px solid #c9cdd3;
     border-radius:12px;
     background:#fff;
 }
+
 #page-virements .vd-account-icon {
     color:#078b50;
-    font-size:25px;
+    font-size:27px;
 }
+
 #page-virements .vd-account-text {
     min-width:0;
     flex:1;
 }
+
 #page-virements .vd-account-text strong {
     display:block;
-    font-size:16px;
+    font-size:17px;
 }
+
 #page-virements .vd-account-text small {
     display:block;
     color:#68717d;
     font-size:14px;
     margin-top:4px;
 }
+
 #page-virements .vd-account-balance {
     color:#078b50;
     font-size:19px;
     font-weight:700;
     white-space:nowrap;
 }
+
 #page-virements .vd-primary {
     display:block;
     width:100%;
-    min-height:64px;
+    min-height:66px;
     margin:28px 0 18px;
     border:0;
-    border-radius:32px;
+    border-radius:34px;
     background:#078b50;
     color:#fff;
     font-size:18px;
     font-weight:700;
 }
+
 #page-virements .vd-info {
     padding:14px;
     border:1px solid #8bb8e9;
@@ -696,17 +711,21 @@ body {
     font-size:14px;
     line-height:1.45;
 }
+
 @media(max-width:420px) {
     #page-virements .vd-header {
         font-size:19px;
         gap:12px;
     }
+
     #page-virements .vd-field-title strong {
         font-size:17px;
     }
+
     #page-virements .vd-input {
         font-size:16px;
     }
+
     #page-virements .vd-account-balance {
         font-size:16px;
     }
@@ -738,8 +757,8 @@ body {
         <div class="vd-account">
             <span class="vd-account-icon">▣</span>
             <div class="vd-account-text">
-                <strong>Compte fictif principal</strong>
-                <small>Numéro fictif : •••• 4820</small>
+                <strong>Compte Vert Principal — EXEMPLE</strong>
+                <small>N° fictif 0123456789</small>
             </div>
             <span class="vd-account-balance">1 250,00 €</span>
             <span>⌄</span>
@@ -754,15 +773,21 @@ body {
                 <small>Saisissez les informations du bénéficiaire fictif</small>
             </div>
         </div>
-        <input class="vd-input" id="beneficiaire-demo"
-            type="text" placeholder="Nom et prénom du bénéficiaire">
+
+        <input class="vd-input"
+            id="beneficiaire-demo"
+            type="text"
+            placeholder="Nom et prénom du bénéficiaire">
     </div>
 
     <div class="vd-field">
         <div class="vd-field-title">
             <span class="vd-icon">▤</span>
-            <div><strong>Banque du bénéficiaire</strong></div>
+            <div>
+                <strong>Banque du bénéficiaire</strong>
+            </div>
         </div>
+
         <select class="vd-input" id="banque-demo">
             <option value="">Sélectionnez une banque fictive</option>
             <option>Banque Exemple A</option>
@@ -773,179 +798,94 @@ body {
     <div class="vd-field">
         <div class="vd-field-title">
             <span class="vd-icon">▰</span>
-            <div><strong>Numéro de compte / IBAN</strong></div>
+            <div>
+                <strong>Numéro de compte / IBAN</strong>
+            </div>
         </div>
-        <input class="vd-input" id="iban-demo"
-            type="text" placeholder="Identifiant fictif de démonstration">
+
+        <input class="vd-input"
+            id="iban-demo"
+            type="text"
+            placeholder="Entrez un identifiant fictif">
     </div>
 
     <div class="vd-field">
         <div class="vd-field-title">
             <span class="vd-icon">◎</span>
-            <div><strong>Code SWIFT / BIC (si demandé)</strong></div>
+            <div>
+                <strong>Code SWIFT / BIC (si demandé)</strong>
+            </div>
         </div>
-        <input class="vd-input" id="swift-demo"
-            type="text" placeholder="Code fictif — non transmis">
+
+        <input class="vd-input"
+            id="swift-demo"
+            type="text"
+            placeholder="Code fictif de démonstration">
     </div>
 
     <div class="vd-field">
         <div class="vd-field-title">
             <span class="vd-icon">€</span>
-            <div><strong>Montant du virement</strong></div>
+            <div>
+                <strong>Montant du virement</strong>
+            </div>
         </div>
-        <input class="vd-input" id="montant-demo"
-            type="number" min="0" step="0.01"
-            placeholder="Saisissez un montant fictif en euros (€)">
+
+        <input class="vd-input"
+            id="montant-demo"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Saisissez le montant fictif en euros (€)">
     </div>
 
     <div class="vd-field">
         <div class="vd-field-title">
             <span class="vd-icon">▤</span>
-            <div><strong>Motif du virement</strong></div>
+            <div>
+                <strong>Motif du virement</strong>
+            </div>
         </div>
-        <input class="vd-input" id="motif-demo"
-            type="text" placeholder="Ex : Cadeau, loyer, remboursement...">
+
+        <input class="vd-input"
+            id="motif-demo"
+            type="text"
+            placeholder="Ex : Facture, envoi d’argent...">
     </div>
 
-    <button type="button" class="vd-primary"
+    <button type="button"
+        class="vd-primary"
         onclick="verifierVirementDemo()">
         Vérifier les informations
     </button>
 
     <div class="vd-info">
-        ℹ️ Démonstration uniquement. Aucune information n'est transmise
-        et aucun virement réel n'est effectué.
+        ℹ️ Démonstration uniquement. Utilisez uniquement des données fictives.
+        Aucune information n'est transmise et aucun virement réel n'est effectué.
     </div>
 
 </div>
 
-    <div class="vd-panel">
-        <div class="vd-demo">
-            DÉMONSTRATION — DONNÉES FICTIVES
-        </div>
-
-        <h2>Nouveau virement</h2>
-
-        <div class="vd-account">
-            <span class="vd-label" style="margin-top:0">
-                Compte à débiter
-            </span>
-            <strong>Compte courant fictif · •••• 4820</strong>
-            <div class="vd-muted">
-                Solde fictif de démonstration
-            </div>
-            <span class="vd-mini-card"></span>
-        </div>
-
-        <span class="vd-label">Bénéficiaire</span>
-
-        <div class="vd-beneficiary-row">
-            <select class="vd-input" id="beneficiaire-demo">
-                <option value="">Choisir un bénéficiaire</option>
-                <option>Moi (Livret) — Exemple</option>
-                <option>Sophie Duval — Exemple</option>
-                <option>EDF — Exemple</option>
-                <option>Carrefour — Exemple</option>
-            </select>
-
-            <button type="button" class="vd-add"
-                onclick="alert('Ajout fictif uniquement.')">
-                ＋ Ajouter un bénéficiaire
-            </button>
-        </div>
-
-        <div class="vd-chips">
-            <span class="vd-chip">👤 Moi (Livret)</span>
-            <span class="vd-chip">👤 Sophie Duval</span>
-            <span class="vd-chip">✿ EDF</span>
-            <span class="vd-chip">✚ Carrefour</span>
-            <span class="vd-chip">＋ Nouveau</span>
-        </div>
-
-        <div class="vd-amount-panel">
-            <span class="vd-label" style="margin-top:0">
-                Montant
-            </span>
-
-            <div class="vd-amount">
-                <span id="montant-affiche">0,00</span> €
-            </div>
-
-            <div class="vd-muted">
-                Montant en € — simulation
-            </div>
-
-            <div class="vd-shortcuts">
-                <button type="button" onclick="mettreMontant(20)">20 €</button>
-                <button type="button" onclick="mettreMontant(50)">50 €</button>
-                <button type="button" onclick="mettreMontant(100)">100 €</button>
-                <button type="button" onclick="afficherMontantLibre()">Autre</button>
-            </div>
-
-            <div id="montant-libre" style="display:none;margin-top:10px">
-                <input class="vd-input" id="montant-demo"
-                    type="number" min="0" step="0.01"
-                    placeholder="Montant fictif">
-            </div>
-        </div>
-
-        <span class="vd-label">
-            Motif du virement (optionnel)
-        </span>
-
-        <input class="vd-input" id="motif-demo"
-            type="text"
-            placeholder="Ex : Cadeau, loyer, remboursement...">
-
-        <span class="vd-label">Type de virement</span>
-
-        <label class="vd-radio">
-            <input type="radio" name="type-demo" checked>
-            Immédiat (Démo)
-        </label>
-
-        <label class="vd-radio">
-            <input type="radio" name="type-demo">
-            Différé / Récurrent (Démo)
-        </label>
-
-        <button type="button" class="vd-primary"
-            onclick="confirmerVirementDemo()">
-            Continuer vers la confirmation
-        </button>
-    </div>
-
-    <div class="vd-panel">
-        <h2>Derniers virements effectués</h2>
-
-        <div class="vd-demo">
-            HISTORIQUE FICTIF — EXEMPLES
-        </div>
-
-        <div class="vd-history">
-            <small>Exemple — Aujourd'hui, 10:15</small>
-            <strong>SOPHIE DUVAL</strong> — Virement ponctuel
-            <span class="vd-amount-out">-150,00 €</span>
-        </div>
-
 <script>
 function verifierVirementDemo() {
-  const nom = document.getElementById('beneficiaire-demo').value.trim();
-  const banque = document.getElementById('banque-demo').value;
-  const iban = document.getElementById('iban-demo').value.trim();
-  const montant = Number(document.getElementById('montant-demo').value);
 
-  if (!nom || !banque || !iban || !Number.isFinite(montant) || montant <= 0) {
-    alert('Démo : veuillez remplir les champs avec des données fictives.');
-    return;
-  }
+    const nom = document.getElementById('beneficiaire-demo').value.trim();
+    const banque = document.getElementById('banque-demo').value;
+    const iban = document.getElementById('iban-demo').value.trim();
+    const montant = Number(document.getElementById('montant-demo').value);
 
-  alert('Simulation réussie. Aucune donnée envoyée et aucun virement réel effectué.');
+    if (!nom || !banque || !iban ||
+        !Number.isFinite(montant) || montant <= 0) {
+
+        alert('Démo : veuillez remplir les champs avec des données fictives.');
+        return;
+    }
+
+    alert('Simulation réussie. Aucune donnée envoyée et aucun virement réel effectué.');
 }
 </script>
 
 </section>
-<nav class="bottom-nav">
 
     <div class="nav-item active" onclick="showPage('accueil')">
     <span>⌂</span>
