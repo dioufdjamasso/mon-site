@@ -1193,30 +1193,41 @@ function verifierVirementDemo() {
 
     <div class="demo-circle">
     <span class="demo-check">✓</span>
-    <div class="demo-card">
-    <p><strong>IMAGE D'EXEMPLE FICTIVE</strong></p>
-    <img
-        src="1000053985.jpg"
-        alt="Exemple fictif de confirmation bancaire"
-        style="display:block; width:100%; height:auto; margin:15px auto;"
-    >
-    </div>
+</div>
 
-    <p class="demo-message">
-        Aucun message ne sera envoyé.<br>
-        Ce virement est uniquement une démonstration.
+<div class="demo-card">
+    <p><strong>DÉMONSTRATION — IMAGE FICTIVE</strong></p>
+
+    <p>Montant saisi :
+        <strong id="demo-amount"></strong>
     </p>
 
-    <button onclick="location.reload()">
-        Revenir à mes comptes
-    </button>
+    <p>Identifiant fictif :
+        <strong id="demo-iban"></strong>
+    </p>
 
-    <button class="demo-new"
-        onclick="document.getElementById('demo-result').style.display='none'">
-        Fermer la démonstration
-    </button>
+    <p id="demo-time"></p>
 
+    <img
+        src="1000053985.jpg"
+        alt="Image d'exemple fictive"
+        style="display:block; width:100%; height:auto; margin:15px auto;"
+    >
 </div>
+
+<p class="demo-message">
+    Aucun message ne sera envoyé.<br>
+    Cette opération est uniquement une démonstration.
+</p>
+
+<button onclick="location.reload()">
+    Revenir à mes comptes
+</button>
+
+<button class="demo-new"
+    onclick="document.getElementById('demo-result').style.display='none'">
+    Fermer la démonstration
+</button>
 </section>
 <nav class="bottom-nav">
     <div class="nav-item active" onclick="showPage('accueil')">
