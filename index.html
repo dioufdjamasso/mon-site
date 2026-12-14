@@ -970,9 +970,9 @@ body {
     </div>
 
     <button type="button"
-        class="vd-primary"
-        onclick="verifierVirementDemo()">
-        Vérifier les informations
+    class="vd-primary"
+    onclick="verifierVirementDemo()">
+    Valider le virement
     </button>
 
     <div class="vd-info">
@@ -982,25 +982,124 @@ body {
 
 </div>
 
-<script>
 function verifierVirementDemo() {
 
-    const nom = document.getElementById('beneficiaire-demo').value.trim();
-    const banque = document.getElementById('banque-demo').value;
-    const iban = document.getElementById('iban-demo').value.trim();
-    const montant = Number(document.getElementById('montant-demo').value);
+    const champs = [
+        ['beneficiaire-demo', 'Nom du bénéficiaire'],
+        ['pays-demo', 'Pays du bénéficiaire'],
+        ['banque-demo', 'Banque du bénéficiaire'],
+        ['iban-demo', 'Identifiant fictif'],
+        ['montant-demo', 'Montant fictif']
+    ];
 
-    if (!nom || !banque || !iban ||
-        !Number.isFinite(montant) || montant <= 0) {
+    for (const [id, nom] of champs) {
+        const champ = document.getElementById(id);
 
-        alert('Démo : veuillez remplir les champs avec des données fictives.');
+        if (!champ || !champ.value.trim()) {
+            if (champ) {
+                champ.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                champ.focus();
+            }
+
+            alert('Démo : veuillez remplir le champ « ' + nom + ' ».');
+            return;
+        }
+    }
+
+    const montant = Number(
+        document.getElementById('montant-demo').value
+    );
+
+    if (!Number.isFinite(montant) || montant <= 0) {
+        alert('Démo : entrez un montant fictif valide.');
+        document.getElementById('montant-demo').focus();
         return;
     }
 
-    alert('Simulation réussie. Aucune donnée envoyée et aucun virement réel effectué.');
+    alert('Simulation validée. Aucun virement réel effectué.');
 }
-</script>
+<style>
+.demo-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+}
 
+.demo-spinner {
+    width: 55px;
+    height: 55px;
+    border: 5px solid #ddd;
+    border-top: 5px solid #078b50;
+    border-radius: 50%;
+    animation: demoSpin 1s linear infinite;
+}
+
+@keyframes demoSpin {
+    to { transform: rotate(360deg); }
+}
+
+.demo-result {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #087b68;
+    color: white;
+    display: none;
+    text-align: center;
+    padding: 35px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.demo-result .amount {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 35px 0;
+}
+
+.demo-result .warning {
+    background: white;
+    color: #b00020;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+</style>
+
+<div class="demo-loading" id="demo-loading">
+    <div class="demo-spinner"></div>
+    <h3>Simulation en cours...</h3>
+    <p>Veuillez patienter.</p>
+    <small>Aucun virement réel effectué.</small>
+</div>
+
+<div class="demo-result" id="demo-result">
+    <h1>✓</h1>
+    <h3>Résultat de la simulation</h3>
+
+    <div class="amount" id="demo-amount"></div>
+
+    <p>Identifiant fictif :</p>
+    <p id="demo-iban"></p>
+
+    <p id="demo-time"></p>
+
+    <p class="warning">
+        SIMULATION — AUCUN VIREMENT EFFECTUÉ
+    </p>
+
+    <button onclick="location.reload()">
+        Retour
+    </button>
+</div>
 </section>
 <nav class="bottom-nav">
     <div class="nav-item active" onclick="showPage('accueil')">
