@@ -981,9 +981,8 @@ body {
     </div>
 
 </div>
-
+<script>
 function verifierVirementDemo() {
-
     const champs = [
         ['beneficiaire-demo', 'Nom du bénéficiaire'],
         ['pays-demo', 'Pays du bénéficiaire'],
@@ -996,15 +995,8 @@ function verifierVirementDemo() {
         const champ = document.getElementById(id);
 
         if (!champ || !champ.value.trim()) {
-            if (champ) {
-                champ.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'center'
-                });
-                champ.focus();
-            }
-
-            alert('Démo : veuillez remplir le champ « ' + nom + ' ».');
+            alert('Démo : veuillez remplir « ' + nom + ' ».');
+            if (champ) champ.focus();
             return;
         }
     }
@@ -1014,13 +1006,32 @@ function verifierVirementDemo() {
     );
 
     if (!Number.isFinite(montant) || montant <= 0) {
-        alert('Démo : entrez un montant fictif valide.');
-        document.getElementById('montant-demo').focus();
+        alert('Entrez un montant fictif valide.');
         return;
     }
 
-    alert('Simulation validée. Aucun virement réel effectué.');
+    document.getElementById('demo-loading').style.display = 'flex';
+
+    setTimeout(() => {
+        document.getElementById('demo-loading').style.display = 'none';
+
+        document.getElementById('demo-amount').textContent =
+            montant.toLocaleString('fr-FR') + ' €';
+
+        document.getElementById('demo-beneficiary').textContent =
+            document.getElementById('beneficiaire-demo').value;
+
+        document.getElementById('demo-iban').textContent =
+            document.getElementById('iban-demo').value;
+
+        document.getElementById('demo-time').textContent =
+            'Simulation effectuée le ' + new Date().toLocaleString('fr-FR');
+
+        document.getElementById('demo-result').style.display = 'block';
+    }, 1800);
 }
+</script>
+
 <style>
 .demo-loading {
     position: fixed;
@@ -1082,10 +1093,14 @@ function verifierVirementDemo() {
 </div>
 
 <div class="demo-result" id="demo-result">
-    <h1>✓</h1>
-    <h3>Résultat de la simulation</h3>
+    <h1 style="font-size:100px;">✓</h1>
+
+    <h3>Simulation terminée</h3>
 
     <div class="amount" id="demo-amount"></div>
+
+    <p>Vers :</p>
+    <h3 id="demo-beneficiary"></h3>
 
     <p>Identifiant fictif :</p>
     <p id="demo-iban"></p>
@@ -1099,6 +1114,7 @@ function verifierVirementDemo() {
     <button onclick="location.reload()">
         Retour
     </button>
+</div>
 </div>
 </section>
 <nav class="bottom-nav">
