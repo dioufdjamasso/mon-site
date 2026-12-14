@@ -928,69 +928,19 @@ body {
             <span class="vd-amount-out">-150,00 €</span>
         </div>
 
-        <div class="vd-history">
-            <small>Exemple — 05 Déc., 14:00</small>
-            <strong>LIVRET D'ÉPARGNE</strong> — Épargne
-            <span class="vd-amount-out">-300,00 €</span>
-        </div>
-
-        <div class="vd-history">
-            <small>Exemple — 28 Nov., 11:30</small>
-            <strong>PIERRE MARTIN</strong> — Remboursement
-            <span class="vd-amount-out">-45,00 €</span>
-        </div>
-    </div>
-
-</div>
-
 <script>
-function choisirTypeDemo(bouton) {
-    document.querySelectorAll(
-        '#page-virements .vd-tabs button'
-    ).forEach(b => b.classList.remove('active'));
+function verifierVirementDemo() {
+  const nom = document.getElementById('beneficiaire-demo').value.trim();
+  const banque = document.getElementById('banque-demo').value;
+  const iban = document.getElementById('iban-demo').value.trim();
+  const montant = Number(document.getElementById('montant-demo').value);
 
-    bouton.classList.add('active');
-}
+  if (!nom || !banque || !iban || !Number.isFinite(montant) || montant <= 0) {
+    alert('Démo : veuillez remplir les champs avec des données fictives.');
+    return;
+  }
 
-function afficherMontantLibre() {
-    document.getElementById('montant-libre').style.display = 'block';
-    document.getElementById('montant-demo').focus();
-}
-
-function mettreMontant(valeur) {
-    afficherMontantLibre();
-    document.getElementById('montant-demo').value = valeur;
-    actualiserMontantDemo();
-}
-
-function actualiserMontantDemo() {
-    const valeur = Number(
-        document.getElementById('montant-demo').value
-    );
-
-    document.getElementById('montant-affiche').textContent =
-        (Number.isFinite(valeur) && valeur >= 0
-        ? valeur : 0).toFixed(2).replace('.', ',');
-}
-
-document.getElementById('montant-demo').addEventListener(
-    'input', actualiserMontantDemo
-);
-
-function confirmerVirementDemo() {
-    const montant = Number(
-        document.getElementById('montant-demo').value
-    );
-
-    const beneficiaire =
-        document.getElementById('beneficiaire-demo').value;
-
-    if (!beneficiaire || !Number.isFinite(montant) || montant <= 0) {
-        alert('Choisissez un bénéficiaire fictif et un montant valide.');
-        return;
-    }
-
-    alert('Démonstration terminée. Aucun transfert réel effectué.');
+  alert('Simulation réussie. Aucune donnée envoyée et aucun virement réel effectué.');
 }
 </script>
 
