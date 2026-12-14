@@ -1094,11 +1094,16 @@ function verifierVirementDemo() {
     font-weight: bold;
 }
     .demo-result {
-    background: #007b63;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(180deg, #087b60, #008568);
     color: white;
+    display: none;
     text-align: center;
-    padding: 35px 20px;
+    padding: 30px 20px;
     font-family: Arial, sans-serif;
+    overflow-y: auto;
 }
 
 .demo-circle {
@@ -1110,7 +1115,7 @@ function verifierVirementDemo() {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 25px;
     font-weight: bold;
 }
 
@@ -1121,7 +1126,7 @@ function verifierVirementDemo() {
 }
 
 .demo-card {
-    background: #328d80;
+    background: #ffffff30;
     border-radius: 28px;
     padding: 30px 15px;
     margin: 25px 0 45px;
@@ -1136,13 +1141,47 @@ function verifierVirementDemo() {
 .demo-card p {
     font-size: 17px;
     margin: 12px 0;
+    overflow-wrap: anywhere;
 }
 
 .demo-message {
     font-size: 16px;
     line-height: 1.6;
     margin-top: 35px;
-    }
+}
+
+.demo-result button {
+    display: block;
+    width: 80%;
+    max-width: 350px;
+    margin: 100px auto 25px;
+    padding: 17px;
+    border: none;
+    border-radius: 40px;
+    background: white;
+    color: #087b60;
+    font-size: 17px;
+    font-weight: bold;
+}
+  .demo-close {
+    position: absolute;
+    top: 100px;
+    left: 25px;
+    width: 60px !important;
+    height: 60px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #006b55 !important;
+    color: white !important;
+    font-size: 35px !important;
+}
+
+.demo-new {
+    background: transparent !important;
+    color: white !important;
+    margin-top: 25px !important;
+    }  
 </style>
 
 <div class="demo-loading" id="demo-loading">
@@ -1150,24 +1189,22 @@ function verifierVirementDemo() {
     <h3>Simulation en cours...</h3>
     <p>Veuillez patienter.</p>
     <small>Aucun virement réel effectué.</small>
-</div>
-
 <div class="demo-result" id="demo-result">
+
+    <button class="demo-close"
+        onclick="location.reload()">×</button>
 
     <div class="demo-circle">
         DÉMO
     </div>
 
-    <h3>Démo — aucun virement effectué.</h3>
+    <h3>Simulation terminée — aucun virement effectué.</h3>
 
     <div class="demo-card">
-
         <div class="amount" id="demo-amount"></div>
-
         <p>Vers <strong id="demo-iban"></strong></p>
-
         <p id="demo-time"></p>
-
+        <p><strong>OPÉRATION FICTIVE</strong></p>
     </div>
 
     <p class="demo-message">
@@ -1176,7 +1213,12 @@ function verifierVirementDemo() {
     </p>
 
     <button onclick="location.reload()">
-        Retour
+        Revenir à mes comptes
+    </button>
+
+    <button class="demo-new"
+        onclick="document.getElementById('demo-result').style.display='none'">
+        Fermer la démonstration
     </button>
 
 </div>
