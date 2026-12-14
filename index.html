@@ -552,241 +552,272 @@ body {
         </section>
         </main>
 <section id="page-virements" class="hidden">
-
 <style>
 #page-virements {
-    background:#f4f4f8;
-    padding-bottom:90px;
+    background:#f7f8fa;
     color:#171923;
     min-height:calc(100vh - 65px);
-}
-body.virement-open .demo-banner,
-body.virement-open > .topbar,
-body.virement-open > .tabs {
-    display:none !important;
+    padding:0 0 100px;
+    font-family:Arial,sans-serif;
 }
 #page-virements .vd-header {
-    height:56px;
+    min-height:76px;
     display:flex;
     align-items:center;
     gap:18px;
-    padding:0 6%;
-    background:#fff;
-    border-bottom:1px solid #e7e7eb;
-    font-size:22px;
-    font-weight:700;
-}
-#page-virements .vd-back {
-    border:0;
-    background:none;
-    font-size:29px;
-    color:#17264f;
-}
-#page-virements .vd-icons {
-    margin-left:auto;
-    font-size:23px;
-    letter-spacing:12px;
-}
-#page-virements .vd-tabs {
-    display:flex;
-    gap:5px;
-    padding:18px 6%;
-    background:#fff;
-    margin-bottom:24px;
-}
-#page-virements .vd-tabs button {
-    width:50%;
-    padding:11px 5px;
-    border:0;
-    border-radius:12px;
-    background:#f0f0f5;
-    color:#777;
-    font-size:15px;
-}
-#page-virements .vd-tabs button.active {
-    background:#17264f;
+    padding:10px 5%;
+    background:#078b50;
     color:#fff;
+    font-size:21px;
     font-weight:700;
+}
+#page-virements .vd-header button {
+    border:0;
+    background:transparent;
+    color:#fff;
+    font-size:32px;
+    cursor:pointer;
+}
+#page-virements .vd-header .vd-home {
+    margin-left:auto;
+    font-size:27px;
 }
 #page-virements .vd-content {
-    padding:0 4% 20px;
-}
-#page-virements .vd-panel {
-    background:#fff;
-    border:1px solid #e0e0e5;
-    border-radius:14px;
-    padding:20px;
-    margin-bottom:18px;
-    box-shadow:0 1px 3px #00000008;
-}
-#page-virements .vd-panel h2 {
-    font-size:19px;
-    margin:2px 0 20px;
+    padding:22px 4% 25px;
 }
 #page-virements .vd-demo {
+    background:#fff1f1;
     color:#8b1e1e;
+    border:1px solid #e7bcbc;
+    border-radius:8px;
+    padding:9px 12px;
+    margin:0 0 18px;
+    text-align:center;
     font-size:12px;
-    font-weight:bold;
-    margin:0 0 12px;
-}
-#page-virements .vd-account {
-    position:relative;
-    padding:17px;
-    padding-right:105px;
-    min-height:112px;
-    border:1px solid #d8d8dd;
-    border-radius:12px;
-    margin-bottom:18px;
-}
-#page-virements .vd-mini-card {
-    position:absolute;
-    right:16px;
-    top:35px;
-    width:76px;
-    height:48px;
-    border-radius:7px;
-    background:linear-gradient(135deg,#f4e4a8,#c5a65b);
-    border:1px solid #b89a55;
-}
-#page-virements .vd-mini-card:after {
-    content:"DÉMO";
-    position:absolute;
-    right:7px;
-    bottom:6px;
-    color:#6b5524;
-    font-size:8px;
-    font-weight:bold;
-}
-#page-virements .vd-label {
-    display:block;
     font-weight:700;
-    margin:15px 0 8px;
 }
-#page-virements .vd-muted {
-    color:#747b86;
+#page-virements .vd-field {
+    margin:0 0 22px;
+}
+#page-virements .vd-field-title {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:10px;
+}
+#page-virements .vd-icon {
+    width:48px;
+    min-width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#078b50;
+    color:#fff;
+    font-size:25px;
+    font-weight:700;
+}
+#page-virements .vd-field-title strong {
+    display:block;
+    font-size:18px;
+    line-height:1.25;
+}
+#page-virements .vd-field-title small {
+    display:block;
+    color:#68717d;
     font-size:14px;
-    margin-top:7px;
+    margin-top:3px;
 }
 #page-virements .vd-input {
+    display:block;
     width:100%;
+    min-height:62px;
     box-sizing:border-box;
-    padding:13px;
-    border:1px solid #d1d1d7;
-    border-radius:10px;
-    font-size:16px;
+    padding:14px 16px;
+    border:1.5px solid #c9cdd3;
+    border-radius:12px;
     background:#fff;
     color:#20232b;
+    font-size:17px;
 }
-#page-virements .vd-beneficiary-row {
+#page-virements .vd-account {
     display:flex;
-    gap:10px;
-}
-#page-virements .vd-beneficiary-row select {
-    flex:1;
-    min-width:0;
-}
-#page-virements .vd-add {
-    border:1px solid #d1d1d7;
-    border-radius:10px;
-    background:#fff;
-    padding:10px;
-    font-size:14px;
-}
-#page-virements .vd-chips {
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-top:12px;
-}
-#page-virements .vd-chip {
-    border:1px solid #dedee3;
-    border-radius:22px;
-    padding:8px 11px;
-    background:#fff;
-    font-size:13px;
-}
-#page-virements .vd-amount-panel {
-    border:1px solid #d8d8dd;
+    align-items:center;
+    gap:13px;
+    min-height:84px;
+    padding:12px 16px;
+    border:1.5px solid #c9cdd3;
     border-radius:12px;
-    padding:17px;
-    margin-top:18px;
-}
-#page-virements .vd-amount {
-    font-size:35px;
-    font-weight:700;
-    color:#667080;
-    margin:8px 0;
-}
-#page-virements .vd-shortcuts {
-    display:flex;
-    gap:8px;
-    margin-top:16px;
-}
-#page-virements .vd-shortcuts button {
-    flex:1;
-    padding:10px 2px;
-    border:1px solid #d1d1d7;
-    border-radius:9px;
     background:#fff;
-    font-size:14px;
 }
-#page-virements .vd-radio {
+#page-virements .vd-account-icon {
+    color:#078b50;
+    font-size:25px;
+}
+#page-virements .vd-account-text {
+    min-width:0;
+    flex:1;
+}
+#page-virements .vd-account-text strong {
     display:block;
-    margin:9px 0;
-    font-size:15px;
+    font-size:16px;
+}
+#page-virements .vd-account-text small {
+    display:block;
+    color:#68717d;
+    font-size:14px;
+    margin-top:4px;
+}
+#page-virements .vd-account-balance {
+    color:#078b50;
+    font-size:19px;
+    font-weight:700;
+    white-space:nowrap;
 }
 #page-virements .vd-primary {
-    width:100%;
-    padding:15px;
-    margin-top:22px;
-    border:0;
-    border-radius:10px;
-    background:#17264f;
-    color:#fff;
-    font-size:16px;
-    font-weight:700;
-}
-#page-virements .vd-history {
-    border-bottom:1px solid #e8e8ec;
-    padding:14px 0;
-    font-size:14px;
-}
-#page-virements .vd-history small {
     display:block;
-    color:#747b86;
-    margin-bottom:5px;
-}
-#page-virements .vd-history .vd-amount-out {
-    float:right;
+    width:100%;
+    min-height:64px;
+    margin:28px 0 18px;
+    border:0;
+    border-radius:32px;
+    background:#078b50;
+    color:#fff;
+    font-size:18px;
     font-weight:700;
 }
-@media(max-width:380px) {
-    #page-virements .vd-panel {padding:15px}
-    #page-virements .vd-beneficiary-row {
-        flex-direction:column;
+#page-virements .vd-info {
+    padding:14px;
+    border:1px solid #8bb8e9;
+    border-radius:12px;
+    background:#e4f0ff;
+    color:#174a91;
+    font-size:14px;
+    line-height:1.45;
+}
+@media(max-width:420px) {
+    #page-virements .vd-header {
+        font-size:19px;
+        gap:12px;
+    }
+    #page-virements .vd-field-title strong {
+        font-size:17px;
+    }
+    #page-virements .vd-input {
+        font-size:16px;
+    }
+    #page-virements .vd-account-balance {
+        font-size:16px;
     }
 }
 </style>
 
 <div class="vd-header">
-    <button type="button" class="vd-back"
-        onclick="showPage('accueil')">←</button>
-    <span>Virements</span>
-    <span class="vd-icons">⚙ ♧</span>
-</div>
-
-<div class="vd-tabs">
-    <button type="button" class="active"
-        onclick="choisirTypeDemo(this)">
-        Virement ponctuel
-    </button>
-    <button type="button"
-        onclick="choisirTypeDemo(this)">
-        Virement permanent
-    </button>
+    <button type="button" onclick="showPage('accueil')">‹</button>
+    <span>Effectuer un virement</span>
+    <button type="button" class="vd-home"
+        onclick="showPage('accueil')">⌂</button>
 </div>
 
 <div class="vd-content">
+
+    <div class="vd-demo">
+        DÉMONSTRATION — DONNÉES FICTIVES
+    </div>
+
+    <div class="vd-field">
+        <div class="vd-field-title">
+            <span class="vd-icon">➤</span>
+            <div>
+                <strong>Compte à débiter</strong>
+                <small>Choisissez le compte source</small>
+            </div>
+        </div>
+
+        <div class="vd-account">
+            <span class="vd-account-icon">▣</span>
+            <div class="vd-account-text">
+                <strong>Compte fictif principal</strong>
+                <small>Numéro fictif : •••• 4820</small>
+            </div>
+            <span class="vd-account-balance">1 250,00 €</span>
+            <span>⌄</span>
+        </div>
+    </div>
+
+    <div class="vd-field">
+        <div class="vd-field-title">
+            <span class="vd-icon">●</span>
+            <div>
+                <strong>Bénéficiaire</strong>
+                <small>Saisissez les informations du bénéficiaire fictif</small>
+            </div>
+        </div>
+        <input class="vd-input" id="beneficiaire-demo"
+            type="text" placeholder="Nom et prénom du bénéficiaire">
+    </div>
+
+    <div class="vd-field">
+        <div class="vd-field-title">
+            <span class="vd-icon">▤</span>
+            <div><strong>Banque du bénéficiaire</strong></div>
+        </div>
+        <select class="vd-input" id="banque-demo">
+            <option value="">Sélectionnez une banque fictive</option>
+            <option>Banque Exemple A</option>
+            <option>Banque Exemple B</option>
+        </select>
+    </div>
+
+    <div class="vd-field">
+        <div class="vd-field-title">
+            <span class="vd-icon">▰</span>
+            <div><strong>Numéro de compte / IBAN</strong></div>
+        </div>
+        <input class="vd-input" id="iban-demo"
+            type="text" placeholder="Identifiant fictif de démonstration">
+    </div>
+
+    <div class="vd-field">
+        <div class="vd-field-title">
+            <span class="vd-icon">◎</span>
+            <div><strong>Code SWIFT / BIC (si demandé)</strong></div>
+        </div>
+        <input class="vd-input" id="swift-demo"
+            type="text" placeholder="Code fictif — non transmis">
+    </div>
+
+    <div class="vd-field">
+        <div class="vd-field-title">
+            <span class="vd-icon">€</span>
+            <div><strong>Montant du virement</strong></div>
+        </div>
+        <input class="vd-input" id="montant-demo"
+            type="number" min="0" step="0.01"
+            placeholder="Saisissez un montant fictif en euros (€)">
+    </div>
+
+    <div class="vd-field">
+        <div class="vd-field-title">
+            <span class="vd-icon">▤</span>
+            <div><strong>Motif du virement</strong></div>
+        </div>
+        <input class="vd-input" id="motif-demo"
+            type="text" placeholder="Ex : Cadeau, loyer, remboursement...">
+    </div>
+
+    <button type="button" class="vd-primary"
+        onclick="verifierVirementDemo()">
+        Vérifier les informations
+    </button>
+
+    <div class="vd-info">
+        ℹ️ Démonstration uniquement. Aucune information n'est transmise
+        et aucun virement réel n'est effectué.
+    </div>
+
+</div>
 
     <div class="vd-panel">
         <div class="vd-demo">
