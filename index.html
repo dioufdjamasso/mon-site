@@ -730,6 +730,84 @@ body {
         font-size:16px;
     }
 }
+    /* Formulaire de virement plus compact */
+#page-virements .vd-header {
+    min-height: 58px;
+    font-size: 18px;
+    gap: 10px;
+}
+
+#page-virements .vd-content {
+    max-width: 440px;
+    margin: auto;
+    padding: 12px 14px 20px;
+}
+
+#page-virements .vd-demo {
+    padding: 6px;
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+#page-virements .vd-field {
+    margin-bottom: 10px;
+}
+
+#page-virements .vd-field-title {
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+#page-virements .vd-icon {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    font-size: 22px;
+}
+
+#page-virements .vd-field-title strong {
+    font-size: 15px;
+}
+
+#page-virements .vd-field-title small {
+    font-size: 11px;
+}
+
+#page-virements .vd-input {
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 14px;
+    border-radius: 9px;
+}
+
+#page-virements .vd-account {
+    min-height: 62px;
+    padding: 8px 10px;
+    gap: 8px;
+}
+
+#page-virements .vd-account-text strong {
+    font-size: 13px;
+}
+
+#page-virements .vd-account-text small {
+    font-size: 11px;
+}
+
+#page-virements .vd-account-balance {
+    font-size: 13px;
+}
+
+#page-virements .vd-primary {
+    min-height: 48px;
+    margin: 14px 0 10px;
+    font-size: 15px;
+}
+
+#page-virements .vd-info {
+    padding: 9px;
+    font-size: 11px;
+    }
 </style>
 
 <div class="vd-header">
@@ -767,7 +845,14 @@ body {
 
     <div class="vd-field">
         <div class="vd-field-title">
-            <span class="vd-icon">●</span>
+            <span class="vd-icon">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+    </svg>
+            </span>
             <div>
                 <strong>Bénéficiaire</strong>
                 <small>Saisissez les informations du bénéficiaire fictif</small>
@@ -886,7 +971,7 @@ function verifierVirementDemo() {
 </script>
 
 </section>
-
+<nav class="bottom-nav">
     <div class="nav-item active" onclick="showPage('accueil')">
     <span>⌂</span>
     Accueil
